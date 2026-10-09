@@ -74,6 +74,22 @@ function A.TryDisplayHooks()
     if A.CheckConflict() then return end
     A.WrapFrame(RaidBossEmoteFrame)
     A.WrapFrame(UIErrorsFrame)
+    if not A.slotHook and type(RaidNotice_SetSlot) == "function" then
+        local previous = RaidNotice_SetSlot
+        RaidNotice_SetSlot = function(slot, raw, ...)
+            -- ElvUI caches RaidNotice_AddMessage before our global hook is installed.
+            -- Its cached function still resolves this slot writer at display time.
+            if A.inEvent == 0 and RaidBossEmoteFrame
+                and (slot == RaidBossEmoteFrame.slot1 or slot == RaidBossEmoteFrame.slot2)
+                and C.Enabled("announcements") then
+                -- No event source is available here; keep the existing BG-only fallback.
+                local cn = C.AnnouncementRules.Translate(raw)
+                if cn then raw = cn end
+            end
+            return previous(slot, raw, ...)
+        end
+        A.slotHook = true
+    end
     if not A.raidHook and type(RaidNotice_AddMessage) == "function" then
         local previous = RaidNotice_AddMessage
         RaidNotice_AddMessage = function(frame, raw, ...)
