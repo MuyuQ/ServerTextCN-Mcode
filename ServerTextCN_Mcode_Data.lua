@@ -1,8 +1,8 @@
 -- STCN DICTIONARY VERSION
 -- 窗口词典版本独立于插件版本；内容变化时递增，同内容生成保留版本。
 McodeSTCN_DictionaryInfo = {
-    version = "2026.10.13.1",
-    contentHash = "adfe8e69600e7809ba881a695fa69b7f36633cc5236d16690cead56216ce1dce",
+    version = "2026.10.18.1",
+    contentHash = "c8a900105f8b98a4a68b6d0184cf2b23161ebf0aaae4390377aab8664b3f1c6b",
 }
 -- END STCN DICTIONARY VERSION
 --[[--------------------------------------------------------------------------
@@ -19,7 +19,7 @@ McodeSTCN_DictionaryInfo = {
 --]]--------------------------------------------------------------------------
 
 McodeSTCN_Data = {
-	-- 来源条数：anchor 576、extra 240、gossip 9、ms_gossip 1311、ms_npc_text 4803、ms_tc 6、npc_text 299、quest_pkg 8、quest_trans 179、variants 2
+	-- 来源条数：anchor 576、extra 252、gossip 9、ms_gossip 1311、ms_npc_text 4803、ms_tc 6、npc_text 299、quest_pkg 8、quest_trans 179、variants 2
 	GREET = {
 		["\"...\" The body of the tauren druid lies still and unmoving. It would seem as though he has finally passed from this world to his promised great beyond."] = "「……」$B$B牛头人德鲁伊的屍体静静地躺着，看起来他好像终於离开了这个世界。",
 		["\"Born from light\" would be a close translation for Sha'tar. It is the name we gave to the naaru who reclaimed Shattrath City from the agents of Illidan."] = "「生於圣光」会是萨塔最贴切的写照。那是我们给予那些从伊利丹密探手中夺回撒塔斯城的那鲁的名称。",
@@ -5431,6 +5431,12 @@ McodeSTCN_Data = {
 		["[Furbolg] Poorov'tarkh!"] = "[熊怪语]米欧’欧克 克斯 伊尔芬 欧 欧姆托…",
 		["[Furbolg] Yar vartslaf?"] = "[熊怪语]米欧’欧克 克斯 伊尔芬 欧 欧姆托…",
 		["[There is a noticeable pause after you ask this question.] The information you request is not currently available in this repository's data cycling. I sincerely apologize for this omission. Please request this information after a data cycling update has been performed on this information repository. You may also request this information from another information repository located on Azeroth."] = "[当你问了这个问题之後，它明显地停顿了一会儿]$B$B你需要的资讯无法在该资料库中获取。对此我表示歉意。$B$B你可以在资料更新之後再次查询该资讯，或者从艾泽拉斯的其他资讯资料库处获得更多资讯。",
+		["|TInterface\\Icons\\Inv_misc_food_66:30|t Food"] = "|TInterface\\Icons\\Inv_misc_food_66:30|t 食物",
+		["|TInterface\\Icons\\Inv_misc_rune_08:30|t Reagents"] = "|TInterface\\Icons\\Inv_misc_rune_08:30|t 施法材料",
+		["|TInterface\\Icons\\Inv_potion_107:30|t Potions"] = "|TInterface\\Icons\\Inv_potion_107:30|t 药水",
+		["|TInterface\\Icons\\Inv_potion_118:30|t Flasks"] = "|TInterface\\Icons\\Inv_potion_118:30|t 合剂",
+		["|TInterface\\Icons\\Inv_scroll_01:30|t Scrolls"] = "|TInterface\\Icons\\Inv_scroll_01:30|t 卷轴",
+		["|TInterface\\Icons\\inv_misc_rune_01:30|t Misc"] = "|TInterface\\Icons\\inv_misc_rune_01:30|t 杂项",
 		["|TInterface\\icons\\ability_dualwield:30|t Battlegroup 1 opt-in"] = "|TInterface\\icons\\ability_dualwield:30|t 选择加入第 1 战斗组",
 		["|TInterface\\icons\\ability_hunter_beasttaming:30|tBeast Mastery"] = "|TInterface\\icons\\ability_hunter_beasttaming:30|t野兽控制",
 		["|TInterface\\icons\\ability_hunter_swiftstrike:30|tSurvival"] = "|TInterface\\icons\\ability_hunter_swiftstrike:30|t生存",
@@ -7449,6 +7455,12 @@ McodeSTCN_Data = {
 		["Your words of praise are appreciated, Coliseum Master."] = "感谢你的赞扬，演武场统领。",
 		["Ysera is my answer."] = "我的答案是伊瑟拉。",
 		["Zorus, I need a new pair of goggles."] = "索罗斯，我需要一副新的护目镜。",
+		["|TInterface\\Icons\\Inv_misc_food_66:30|t Food"] = "|TInterface\\Icons\\Inv_misc_food_66:30|t 食物",
+		["|TInterface\\Icons\\Inv_misc_rune_08:30|t Reagents"] = "|TInterface\\Icons\\Inv_misc_rune_08:30|t 施法材料",
+		["|TInterface\\Icons\\Inv_potion_107:30|t Potions"] = "|TInterface\\Icons\\Inv_potion_107:30|t 药水",
+		["|TInterface\\Icons\\Inv_potion_118:30|t Flasks"] = "|TInterface\\Icons\\Inv_potion_118:30|t 合剂",
+		["|TInterface\\Icons\\Inv_scroll_01:30|t Scrolls"] = "|TInterface\\Icons\\Inv_scroll_01:30|t 卷轴",
+		["|TInterface\\Icons\\inv_misc_rune_01:30|t Misc"] = "|TInterface\\Icons\\inv_misc_rune_01:30|t 杂项",
 		["|TInterface\\icons\\ability_dualwield:30|t Battlegroup 1 opt-in"] = "|TInterface\\icons\\ability_dualwield:30|t 选择加入第 1 战斗组",
 		["|TInterface\\icons\\ability_hunter_beasttaming:30|tBeast Mastery"] = "|TInterface\\icons\\ability_hunter_beasttaming:30|t野兽控制",
 		["|TInterface\\icons\\ability_hunter_swiftstrike:30|tSurvival"] = "|TInterface\\icons\\ability_hunter_swiftstrike:30|t生存",
