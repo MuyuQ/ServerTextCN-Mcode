@@ -4,8 +4,12 @@ local C = McodeSTCN
 -- 2026-10-01: add three observed system notices; retain the original 24 BG rules.
 -- 2026-10-05: add AV victory/reinforcement, WSG wording variants, account-ban
 -- notices (system) and Nexus Chaotic Rift emotes (boss); uses the new {理由} marker.
-local A = { list = {}, dictionaryVersion = "2026.10.13.1" }
+local A = { list = {}, dictionaryVersion = "2026.10.13.1", matchCache = {},
+    matchOrder = {}, matchBytes = 0, cacheHits = 0, cacheMisses = 0 }
 C.AnnouncementRules = A
+local CACHE_LIMIT = 128
+local CACHE_BYTES = 64 * 1024
+local CACHE_RAW_LIMIT = 2 * 1024
 local faction = { Alliance = "联盟", Horde = "部落" }
 local nodes = {
     ["Mage Tower"] = "法师塔", ["Draenei Ruins"] = "德莱尼废墟", ["Fel Reaver Ruins"] = "魔能机甲废墟",
@@ -311,8 +315,41 @@ function A.Normalize(raw)
     return text
 end
 
-function A.Capture(rule, raw)
-    local message = A.Normalize(raw)
+local function copyValues(values)
+    local copy = {}
+    for name, value in pairs(values or {}) do copy[name] = value end
+    return copy
+end
+
+function A.ClearCache()
+    A.matchCache, A.matchOrder = {}, {}
+    A.matchBytes, A.cacheHits, A.cacheMisses = 0, 0, 0
+end
+
+function A.CacheStats()
+    return { count = #A.matchOrder, rawBytes = A.matchBytes,
+        hits = A.cacheHits, misses = A.cacheMisses }
+end
+
+local function remember(source, raw, rule, values)
+    local byRaw = A.matchCache[source]
+    if not byRaw then byRaw = {}; A.matchCache[source] = byRaw end
+    local entry = { source = source, raw = raw, bytes = #raw, rule = rule, values = values }
+    byRaw[raw] = entry
+    A.matchOrder[#A.matchOrder + 1] = entry
+    A.matchBytes = A.matchBytes + #raw
+    while #A.matchOrder > CACHE_LIMIT or A.matchBytes > CACHE_BYTES do
+        local old = table.remove(A.matchOrder, 1)
+        if old then
+            A.matchBytes = math.max(0, A.matchBytes - old.bytes)
+            local oldSource = A.matchCache[old.source]
+            if oldSource and oldSource[old.raw] == old then oldSource[old.raw] = nil end
+        end
+    end
+end
+
+function A.Capture(rule, raw, message)
+    message = message or A.Normalize(raw)
     local args = { message:match(rule.pattern) }
     if args[1] == nil then return nil end
     local values = rule.capture(unpack(args))
@@ -325,16 +362,42 @@ function A.Capture(rule, raw)
     return values
 end
 
-function A.Translate(raw, source)
+local function match(raw, source)
     if type(raw) ~= "string" or raw == "" then return nil end
+    local cacheSource = source or "none"
+    if #raw > CACHE_RAW_LIMIT then
+        local message = A.Normalize(raw)
+        for _, rule in ipairs(A.list) do
+            local values = (rule.source == "bg" or rule.source == cacheSource) and A.Capture(rule, raw, message)
+            if values then return rule, values end
+        end
+        return nil
+    end
+    local byRaw = A.matchCache[cacheSource]
+    local entry = byRaw and byRaw[raw]
+    if entry then A.cacheHits = A.cacheHits + 1; return entry.rule, entry.values end
+    A.cacheMisses = A.cacheMisses + 1
+    local message = A.Normalize(raw)
     for _, rule in ipairs(A.list) do
         -- Preserve legacy BG display fallback; new notices require a known system source.
-        local values = (rule.source == "bg" or rule.source == source) and A.Capture(rule, raw)
+        local values = (rule.source == "bg" or rule.source == cacheSource) and A.Capture(rule, raw, message)
         if values then
-            local output = C.Render(rule.translation, values)
-            return C.WrapColor(raw, output), "builtin",
-                { id = rule.id, builtinID = rule.id,
-                    template = rule.template, values = values, evidence = "rule" }
+            remember(cacheSource, raw, rule, values)
+            return rule, values
         end
     end
+    remember(cacheSource, raw, false, false)
+    return nil
+end
+
+function A.Translate(raw, source)
+    local rule, values = match(raw, source)
+    if not rule then return nil end
+    if rule.translation ~= rule.tokenText then
+        rule.tokenText, rule.tokenInfo = rule.translation, C.Scan(rule.translation)
+    end
+    local output = C.RenderParsed(rule.translation, rule.tokenInfo, copyValues(values))
+    return C.WrapColor(raw, output), "builtin",
+        { id = rule.id, builtinID = rule.id,
+            template = rule.template, values = copyValues(values), evidence = "rule" }
 end

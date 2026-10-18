@@ -23,10 +23,12 @@ end
 
 function A.Translate(raw, event, speaker)
     if not C.Enabled("announcements") or type(raw) ~= "string" or raw == "" then return nil end
-    local ctx = A.Context(event, speaker)
-    local cn, tag, meta = C.AnnouncementRules.Translate(raw, ctx.source)
-    if cn and ctx.source == "boss" and type(speaker) == "string"
-        and not C.Read(string.format, (ctx.displayPrefix or "") .. cn, speaker, speaker) then return nil end
+    local source = A.events[event]
+    local cn, tag, meta = C.AnnouncementRules.Translate(raw, source)
+    if cn and source == "boss" and type(speaker) == "string" then
+        local prefix = _G["CHAT_" .. event:sub(10) .. "_GET"] or ""
+        if not C.Read(string.format, prefix .. cn, speaker, speaker) then return nil end
+    end
     return cn, tag, meta
 end
 

@@ -1,5 +1,5 @@
 -- ServerTextCN_Mcode 3.1: built-in translation and read-only feedback records.
-McodeSTCN = { version = "3.6", schema = 4, ready = false, listeners = {} }
+McodeSTCN = { version = "3.7", schema = 4, ready = false, listeners = {} }
 local C = McodeSTCN
 
 function C.Copy(value)
@@ -290,5 +290,6 @@ function C.Initialize()
         end
     end
     C.ready = true
+    if C.AnnouncementRules then C.AnnouncementRules.ClearCache() end
     if C.Window then C.Window.ClearCache() end
 end

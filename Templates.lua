@@ -50,10 +50,7 @@ function C.Scan(text)
     return { tokens = tokens }
 end
 
-function C.Render(text, values, player)
-    values, player = values or {}, player or C.Player()
-    local info = C.Scan(text)
-    if not info then return text end
+local function renderTokens(text, info, values, player)
     local parts = {}
     local playerVars = { ["玩家名"] = player.name, ["职业"] = player.class, ["种族"] = player.race }
     for _, token in ipairs(info.tokens) do
@@ -71,6 +68,19 @@ function C.Render(text, values, player)
         end
     end
     return table.concat(parts)
+end
+
+function C.Render(text, values, player)
+    values, player = values or {}, player or C.Player()
+    local info = C.Scan(text)
+    if not info then return text end
+    return renderTokens(text, info, values, player)
+end
+
+function C.RenderParsed(text, info, values, player)
+    values, player = values or {}, player or C.Player()
+    if not info then return text end
+    return renderTokens(text, info, values, player)
 end
 
 function C.ColorValue(raw, value, translated)

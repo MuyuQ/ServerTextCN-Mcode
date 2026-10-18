@@ -183,10 +183,12 @@ function O.RefreshList(page)
     local query = string.lower(state.query or "")
     for i = #list, 1, -1 do
         local item = list[i]
-        local haystack = string.lower(tostring(item.rawText or item.t or "") .. " " .. tostring(item.cn or "")
-            .. " " .. tostring(item.n or "") .. " " .. tostring(item.z or "") .. " " .. tostring(item.k or "")
-            .. " " .. tostring(sourceNames[item.source] or ""))
-        if query == "" or haystack:find(query, 1, true) then results[#results + 1] = item end
+        if query == "" then results[#results + 1] = item else
+            local haystack = string.lower(tostring(item.rawText or item.t or "") .. " " .. tostring(item.cn or "")
+                .. " " .. tostring(item.n or "") .. " " .. tostring(item.z or "") .. " " .. tostring(item.k or "")
+                .. " " .. tostring(sourceNames[item.source] or ""))
+            if haystack:find(query, 1, true) then results[#results + 1] = item end
+        end
     end
     local count = page.rowCount or 4
     state.offset = math.floor(math.max(0, math.min(state.offset or 0,
