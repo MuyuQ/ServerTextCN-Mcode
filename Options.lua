@@ -372,6 +372,13 @@ end
 
 function O.Show(module)
     if not O.registered then O.Register() end
+    if C.announcementConflict and not module then
+        if type(InterfaceOptionsFrame_OpenToCategory) == "function" then
+            InterfaceOptionsFrame_OpenToCategory(O.root)
+            InterfaceOptionsFrame_OpenToCategory(O.root)
+        else C.Print("请打开 ESC → 界面 → 插件 → 服务器文本汉化。") end
+        return
+    end
     module = module or McodeSTCN_DB.ui.lastModule
     if not O.pages[module] then module = "window" end
     McodeSTCN_DB.ui.lastModule = module
@@ -461,7 +468,7 @@ function O.Register()
         debug.sync(); shown(conflict, C.announcementConflict == true)
         note:SetText("插件版本 " .. C.version .. "\n窗口词典 " .. C.DictionaryVersion("window") .. "\n"
             .. "公告词典 " .. C.DictionaryVersion("announcements")
-            .. (C.announcementConflict and "\n旧战场插件正在运行，公告模块已暂停。" or ""))
+            .. (C.announcementConflict and "\n\n冲突：旧版 Mcode_BGTextCN 仍在运行。\n公告汉化已暂停；窗口文本汉化不受影响。\n处理：点击下方“停用旧版并重载”，或在角色选择界面停用旧版。" or ""))
         root.layout()
     end)
     InterfaceOptions_AddCategory(root); O.root = root

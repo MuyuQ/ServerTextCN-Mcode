@@ -2,6 +2,8 @@
 
 插件作者沿用 **Mcode**，承接原 Mcode_ServerTextCN 窗口词典与 Mcode_BGTextCN 1.3 播报规则。感谢提供原文、截图和误译反馈的玩家。合并前完整指南在历史归档和旧插件备份中保留。
 
+检测到旧版 `Mcode_BGTextCN` 时，聊天框分行提示一次；公告汉化暂停，窗口文本汉化仍可用。输入 `/stcn show` 查看设置页处理方法。
+
 <!-- CURRENT_VERSION_BEGIN -->
 ## 当前插件版本与更新
 

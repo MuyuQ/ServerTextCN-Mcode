@@ -34,10 +34,14 @@ end
 
 function A.CheckConflict()
     local loaded = type(IsAddOnLoaded) == "function" and IsAddOnLoaded("Mcode_BGTextCN")
-    local was = C.announcementConflict
     C.announcementConflict = loaded and true or false
-    if C.announcementConflict and not was then
-        C.Print("旧 Mcode_BGTextCN 仍在运行，合并版公告模块已暂停。请在管理页停用旧版并重载。")
+    if C.announcementConflict and not A.conflictNoticeShown then
+        A.conflictNoticeShown = true
+        C.Print("检测到旧版 Mcode_BGTextCN 仍在运行。")
+        C.Print("为避免重复处理，ServerTextCN_Mcode 的公告汉化已暂停。")
+        C.Print("窗口文本汉化不受影响。")
+        C.Print("输入 /stcn show 打开设置，点击“停用旧版并重载”。")
+        C.Print("也可在角色选择界面停用 Mcode_BGTextCN 后再进入游戏。")
     end
     return C.announcementConflict
 end
