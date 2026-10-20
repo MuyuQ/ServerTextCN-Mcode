@@ -452,15 +452,15 @@ function O.Register()
             local height = math.ceil(fs:GetStringHeight()) + 4
             fs:SetHeight(height); y = y + height
         end
+        placeText(note); y = y + 14
+        conflict:ClearAllPoints(); conflict:SetPoint("TOPLEFT", 0, -y)
+        if C.announcementConflict then y = y + 35 end
         for _, section in ipairs(root.sections) do
             placeText(section.heading); y = y + 4
             placeText(section.body); y = y + 16
         end
-        placeText(note); y = y + 14
         debug:ClearAllPoints(); debug:SetPoint("TOPLEFT", -4, -y); y = y + 30
         placeText(debugHelp); y = y + 12
-        conflict:ClearAllPoints(); conflict:SetPoint("TOPLEFT", 0, -y)
-        if C.announcementConflict then y = y + 35 end
         content:SetHeight(y + 8); scroll:UpdateScrollChildRect()
     end
     root:SetScript("OnSizeChanged", function() root.layout() end)
@@ -468,7 +468,7 @@ function O.Register()
         debug.sync(); shown(conflict, C.announcementConflict == true)
         note:SetText("插件版本 " .. C.version .. "\n窗口词典 " .. C.DictionaryVersion("window") .. "\n"
             .. "公告词典 " .. C.DictionaryVersion("announcements")
-            .. (C.announcementConflict and "\n\n冲突：旧版 Mcode_BGTextCN 仍在运行。\n公告汉化已暂停；窗口文本汉化不受影响。\n处理：点击下方“停用旧版并重载”，或在角色选择界面停用旧版。" or ""))
+            .. (C.announcementConflict and "\n\n冲突：旧版 Mcode_BGTextCN 仍在运行。\n公告汉化已暂停；窗口文本汉化不受影响。\n处理：点击“停用旧版并重载”，或在角色选择界面停用旧版。" or ""))
         root.layout()
     end)
     InterfaceOptions_AddCategory(root); O.root = root
