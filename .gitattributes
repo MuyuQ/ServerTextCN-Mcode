@@ -1,0 +1,4 @@
+# Preserve verified worktree bytes; explicit CRLF paths have normalized Git objects.
+* -text
+AnnouncementRules.lua text eol=crlf
+Window.lua text eol=crlf
