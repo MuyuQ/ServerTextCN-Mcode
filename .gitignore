@@ -3,3 +3,12 @@
 *~
 Thumbs.db
 .DS_Store
+
+.env
+.env.*
+*.env
+!.env.example
+WTF/
+Cache/
+Logs/
+Screenshots/
