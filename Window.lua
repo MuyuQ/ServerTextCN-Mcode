@@ -49,7 +49,7 @@ end
 local MENU_LC = {}
 
 -- NPC 收敛索引（Data.lua）：问候/菜单各一张（键集不同，须配对查询）。
--- 四层匹配（方案 npc-matching-plan）：L1 全库精确 → NPC 层（骨架精确→相似度）→ 透传。
+-- 全库精确匹配后再检查当前 NPC 的格式变体，未命中时保留原文。
 local NPC_INDEX = McodeSTCN_NPC or {}          -- 中文名 → GREET 键
 local NPC_INDEX_MENU = McodeSTCN_NPC_MENU or {} -- 中文名 → MENU 键
 
