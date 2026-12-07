@@ -1,8 +1,8 @@
 -- STCN DICTIONARY VERSION
 -- 窗口词典版本独立于插件版本；内容变化时递增，同内容生成保留版本。
 McodeSTCN_DictionaryInfo = {
-    version = "2026.12.07.8",
-    contentHash = "48ada820e8fed9d38924ecf94f767388a11a0de9d2ce114d149142e633486cb1",
+    version = "2026.12.07.9",
+    contentHash = "6ab27ccaf098a547c31d5f4f4f50f6e0f78913c1745b99fe46252bd9468fef19",
 }
 -- END STCN DICTIONARY VERSION
 --[[--------------------------------------------------------------------------
@@ -19,7 +19,7 @@ McodeSTCN_DictionaryInfo = {
 --]]--------------------------------------------------------------------------
 
 McodeSTCN_Data = {
-	-- 来源条数：anchor 537、extra 552、gossip 2、ms_gossip 1250、ms_npc_text 3895、ms_tc 3、quest_pkg 7、quest_trans 178、reviewed_greet 726、variants 2
+	-- 来源条数：anchor 537、extra 560、gossip 2、ms_gossip 1250、ms_npc_text 3887、ms_tc 3、quest_pkg 7、quest_trans 178、reviewed_greet 726、variants 2
 	GREET = {
 		["\"...\" The body of the tauren druid lies still and unmoving. It would seem as though he has finally passed from this world to his promised great beyond."] = "「……」$B$B牛头人德鲁伊的屍体静静地躺着，看起来他好像终於离开了这个世界。",
 		["\"Born from light\" would be a close translation for Sha'tar. It is the name we gave to the naaru who reclaimed Shattrath City from the agents of Illidan."] = "「生於圣光」会是萨塔最贴切的写照。那是我们给予那些从伊利丹密探手中夺回撒塔斯城的那鲁的名称。",
@@ -2746,12 +2746,12 @@ McodeSTCN_Data = {
 		["Nope, no alchemists out here in Dun Morogh. Ye best take a look in Ironforge for them... try the gnomes in Tinker Town."] = "不，丹莫罗这里没有炼金师。你最好去铁炉堡找找……去工匠镇找侏儒试试。",
 		["Nope, nobody who can teach ye herbalism out here. I think ye'll have better luck in Ironforge though."] = "没有，这儿没人能教你草药学。不过我想你去铁炉堡或许能找到。",
 		["Nope, still not done with these repairs. Shouldn't be long though."] = "没有，修理还没完成，不过应该用不了多久。",
-		["Normal dogs won't come anywhere near me nowadays. I was devastated when I found out... I used to love the beasts. Plaguehounds make for a fine substitute, however. They're not quite as... easy on the eyes. But then again, neither am I!"] = "这些日子，普通的狗根本不会靠近我。当我发现我过去原来很喜欢野兽时...我十分惊讶。$B$B瘟疫猎犬倒是个不错的替代品，虽然牠们...其貌不扬，但是话说回来，我也不怎样好看啊!",
+		["Normal dogs won't come anywhere near me nowadays. I was devastated when I found out... I used to love the beasts. Plaguehounds make for a fine substitute, however. They're not quite as... easy on the eyes. But then again, neither am I!"] = "如今普通的狗都不肯靠近我。发现这件事时，我难过极了……我过去很喜欢这些动物。$B$B不过瘟疫猎犬倒是不错的替代品。它们虽然不那么……赏心悦目，但话说回来，我也不怎么好看！",
 		["Northrend awaits, $r. The majestic Cloudkisser will take you straight across to the sea to Vengeance Landing in Howling Fjord."] = "北裂境在等着你，$r。雄伟的拂云号将会带你渡过汪洋，前往凛风峡湾的复仇台地。",
-		["Not all Forsaken are driven by Sylvanas' will, $N. Some of us are driven by true power--power we earn for ourselves."] = "并不是所有的被遗忘者都屈从於希瓦娜斯的意志，$N。我们中的某些人士被真正的力量驱动的--我们为自己赢得的力量。",
+		["Not all Forsaken are driven by Sylvanas' will, $N. Some of us are driven by true power--power we earn for ourselves."] = "并不是所有被遗忘者都受希瓦娜斯的意志驱使，$N。我们当中有些人追求真正的力量——由我们自己赢得的力量。",
 		["Not bad, not bad... But it's missing spice! How about adding scorpid venom? Yes! That'll fix it right up!"] = "不错，不错……不过还少了点调料！加点蝎毒怎么样？对！这样就齐活了！",
 		["Not just any fish, mortal. This fish was a minnow. A very special minnow."] = "不是一般的鱼，凡人。我说的是小鱼，一种非常特别的小鱼。",
-		["Not long ago, this place was the site of a terrible battle. We of Nethergarde and the Argent Dawn held at bay a wave of demons, surging relentlessly from the Dark Portal. Those were dark days, full of bloodshed and despair... But the Kingdoms of Azeroth soon joined us and pushed the monsters back! The fighting continues on the far side of the Portal... This camp is now calm, but I fear the quiet here belies the madness found through that hellish gate."] = "就在不久之前，此地才发生了一场惨烈的战斗。我们守望堡与银色黎明抵抗着一波波从黑暗之门中涌出的恶魔。$B$B那些黑暗的日子，充满的血腥与绝望...$B$B但是艾泽拉斯王国很快地加入我们，把那些怪物给逼退了!战斗持续在传送门边进行着...$B$B这个营地现在虽然很平静，但我害怕此地的宁静只是在掩饰着那座地狱之门後的狂暴。",
+		["Not long ago, this place was the site of a terrible battle. We of Nethergarde and the Argent Dawn held at bay a wave of demons, surging relentlessly from the Dark Portal. Those were dark days, full of bloodshed and despair... But the Kingdoms of Azeroth soon joined us and pushed the monsters back! The fighting continues on the far side of the Portal... This camp is now calm, but I fear the quiet here belies the madness found through that hellish gate."] = "不久之前，这里发生过一场惨烈的战斗。我们守望堡和银色黎明挡住了一波又一波从黑暗之门中不断涌出的恶魔。$B$B那些黑暗的日子充满了流血和绝望……$B$B但艾泽拉斯的各王国很快加入了我们，将怪物们击退！战斗还在传送门的另一侧继续……$B$B这个营地现在虽然平静，但我担心这里的宁静掩盖了那座地狱之门另一侧的疯狂。",
 		["Not much fishing to be had around here, but what little there is to be had is Paxton's ye can be sure. Ye can find him fishing out on Iceflow Lake."] = "这里能钓鱼的地方不多，不过只要有鱼，帕克斯顿肯定不会错过。你可以在涌冰湖找到正在钓鱼的他。",
 		["Not right now, $gpal:sugar;... I got things to do. See ya around."] = "不是现在，$g夥伴:甜心;...我有事情要忙。再见。",
 		["Not right now, pal... I got things to do. See ya around."] = "不是现在，$g夥伴:甜心;...我有事情要忙。再见。",
@@ -2780,7 +2780,7 @@ McodeSTCN_Data = {
 		["Numerous? It has two weak points: The base of the structure on the west side and the base of the structure on the east side. Hey, wait a minute. How would you know anything about the Vector Coil? Didn't you say that you were captured before you even materialized?"] = "很多?它有两个弱点:那栋建筑物西边和东边的底部。嘿，等等。你怎么会知道旋绕导航器的事?你不是说你在成形之前都被俘虏了吗?",
 		["Nurse Neela greets all of her future customers as they enter the Gallows' End Tavern at the southeast end of town."] = "当人们进入城镇东南角的恐惧之末旅店时，妮拉会向这些未来的顾客致敬。",
 		["OK! Lump tell you anything you want!"] = "好吧!浪普告诉你所有你想知道的事!",
-		["Obviously. How else could she infiltrate their ranks and pass as a draenei? She had been living among them for a very long time."] = "很明显。不然她要怎么渗入他们的阶级并以一个德莱尼的身份通过?她和他们住在一起很长的一段时间。",
+		["Obviously. How else could she infiltrate their ranks and pass as a draenei? She had been living among them for a very long time."] = "很明显。不然她怎么能混进他们的队伍，冒充一名德莱尼？她已经和他们生活了很长时间。",
 		["Och! Now that's a skill worth knowing. Tognus beats the anvil with a fury ye don't see often. Why don't ye go talk him up and see what he can teach ye?"] = "哦!这是一项极有价值的技能。托格努斯以你从未见过的方式敲击铁砧。为什么你不去跟他谈谈，看看他能教你什么?",
 		["Och! Now ye're talkin'! I bet Granis Swiftaxe could show ye a thing or two about swinging steel. He's over in the Thunderbrew Distillery in Kharanos at the moment."] = "哦!这可是你说的!我敢打赌格兰尼斯·快斧会向你展示如何挥动武器的。他现在在卡拉诺斯的雷酒酿酒厂。",
 		["Och! That Daryl Riknussun is a brilliant cook! He makes a chilli so hot ye could temper steel with it! I don't think he'll teach ye the recipe, but he'll certainly help ye to become a good cook. Ye'll find him at the Bronze Kettle o'er on the northeastern side of The Great Forge."] = "噢！达瑞尔·瑞克努索可是个出色的厨师！他做的辣椒酱辣得足以淬炼钢铁！我想他不会教你那道菜的配方，不过他一定能帮你成为好厨师。去大锻炉东北边的铜壶铁罐店找他。",
@@ -2790,8 +2790,8 @@ McodeSTCN_Data = {
 		["Och... a paladin? Well lass, ye're in luck! Azar Stronghammer is back from training and is currently staying at the Thunderbrew Distillery in Kharanos."] = "哦……一个圣骑士?嗯，$g小夥子:姑娘;，你真走运!阿札尔·战锤刚结束训练，他现在在卡拉诺斯的雷酒酿制厂。",
 		["Of all the wondrous places within Darnassus, which would you have me direct you to?"] = "达纳苏斯有无数令人惊异的地方，你想去哪儿?",
 		["Of course I do not have the shard. That would be asinine. I walk amongst savages in this cursed land! I cannot take five steps without some crazed orc or human trying to thrust a sharp stick into my hide. At any given time you could very well be speaking to my ghostly spirit. Anyhow... I hid it. Go on... ask me where."] = "我当然没有裂片。把那东西带在身上是极其愚蠢的做法。我生活在这片被诅咒的蛮荒之地上!我走不到五步，就必然有疯子一般的兽人或是人类想要攻击我。我随时都可能命丧黄泉。$B$B总之……我把那东西藏起来了。$B$B继续吧……问问我把裂片藏在哪儿了。",
-		["Of course there's no danger in everything catching flames and exploding like a huge helium bomb. This baby will get you to Undercity faster and safer than any boat, and the view is truly breathtaking. Speaking of breath, smoking is not allowed while on board the zeppelin"] = "氦弹点火和爆炸的过程是没有危险的。跟船只相比，这宝贝能更为快速安全地将你送达幽暗城，途中的景色真是惊心动魄。说到这，在地精飞艇上是不允许吸烟的，旅途中也不允许使用火的法术。",
-		["Of course there's no danger in everything catching flames and exploding like a huge helium bomb. This baby will get you to Undercity faster and safer than any boat, and the view is truly breathtaking. Speaking of breath, smoking is not allowed while on board the zeppelin, and fire spells are banned from being cast during the trip."] = "氦弹点火和爆炸的过程是没有危险的。跟船只相比，这宝贝能更为快速安全地将你送达幽暗城，途中的景色真是惊心动魄。说到这，在地精飞艇上是不允许吸烟的，旅途中也不允许使用火的法术。",
+		["Of course there's no danger in everything catching flames and exploding like a huge helium bomb. This baby will get you to Undercity faster and safer than any boat, and the view is truly breathtaking. Speaking of breath, smoking is not allowed while on board the zeppelin"] = "当然不用担心所有东西起火，像巨大的氦气炸弹一样爆炸。这宝贝能比任何船只更快、更安全地把你送到幽暗城，沿途的景色也令人惊叹。说到呼吸，飞艇上不允许吸烟。",
+		["Of course there's no danger in everything catching flames and exploding like a huge helium bomb. This baby will get you to Undercity faster and safer than any boat, and the view is truly breathtaking. Speaking of breath, smoking is not allowed while on board the zeppelin, and fire spells are banned from being cast during the trip."] = "当然不用担心所有东西起火，像巨大的氦气炸弹一样爆炸。这宝贝能比任何船只更快、更安全地把你送到幽暗城，沿途的景色也令人惊叹。说到呼吸，飞艇上不允许吸烟，旅途中也禁止施放火焰法术。",
 		["Of course! Go with Elune's blessing."] = "当然!带着伊露恩的祝福出发吧。",
 		["Oh brother, not this again... Have a seat $g sonny:missy;. I'm sure Rutgar has told you some of this story already so I'll spare you the boring details and get right down to the nitty gritty."] = "哦，就是这样了...先找个椅子，$g小夥子:小姑娘;。$B$B我肯定鲁特加尔已经告诉你一些事情了，因此我将省略一些细节，让你直奔主题。",
 		["Oh brother, not this again... Have a seat missy. I'm sure Rutgar has told you some of this story already so I'll spare you the boring details and get right down to the nitty gritty."] = "哦，就是这样了...先找个椅子，$g小夥子:小姑娘;。$B$B我肯定鲁特加尔已经告诉你一些事情了，因此我将省略一些细节，让你直奔主题。",
@@ -2806,7 +2806,7 @@ McodeSTCN_Data = {
 		["Oh it's just so horrible, sir. The house Barov was once full of life... full of splendor. The manor was the Barov's primary residence amidst their far reaching empire. Lucien and I noticed that as the days progressed, the Barovs became depressed. Despondent. Paranoia and rage often overcame the master and missus. At night, we could hear the Barovs arguing in their chambers. From what we understood, their greed had 'broken the dam,' so to speak."] = "喔真是太可怕了，$g先生:小姐;。巴罗夫的家里从前充满生机...充满活力。这个庄园是巴罗夫家族在他们遥远的王国里主要的住所。$B$B卢希恩和我注意到随着时间的流逝，巴罗夫家族变得抑郁而沮丧。偏执妄想和暴怒笼罩着男主人和女主人。在夜里，我们能听到巴罗夫家族在房里争吵。根据我们了解，他们的贪婪毁了他们，可以这么说。",
 		["Oh my gosh! Keep your voice down, $N! What? Are you trying to get us killed?! Of course I know who you are! Who in the Alliance doesn't know the name, $N?! Say, what do you think of my jumpbot? She's based off of the mechagnome design. Sleek and aerodynamic!"] = "喔天啊!小声一点，$N!什么?你想害我们被杀死吗?!$B$B我当然知道你是谁!联盟之中谁没听过你的名字，$N?!$B$B说说看，你觉得我的弹跳机器人怎么样?她是根据机械地精的设计而做。光滑而符合空气动力学!",
 		["Oh no, not you again! Go away!"] = "喔不，怎么又是你!走开!",
-		["Oh that's simple! You use it like anything else you might activate. Don't worry, I'll take care of lighting the fuse. Once you're up in the air you'll notice that you'll seem to \"float,\" but that won't last forever. What you're aiming for is a target on the lake way over yonder. Make sure that you begin your descent by detaching your \"wings\" at the right time to land in the water, or, well, I don't sell life insurance."] = "嗯，很简单的!这东西的使用方法和你以前用过的那些东西没什么两样。别担心，我会负责点火。当你升空之後，你会发现自己正「飘浮」在空中，但是这种情况不会持续很久。你将被发射到湖边的一个目标那里去。只要记得在适当的时候将你的「翅膀」分离，就可以安全地掉入湖中了!不然的话，嗯，我不负责出售人身保险。",
+		["Oh that's simple! You use it like anything else you might activate. Don't worry, I'll take care of lighting the fuse. Once you're up in the air you'll notice that you'll seem to \"float,\" but that won't last forever. What you're aiming for is a target on the lake way over yonder. Make sure that you begin your descent by detaching your \"wings\" at the right time to land in the water, or, well, I don't sell life insurance."] = "嗯，很简单！这东西的用法和你使用过的其他需要激活的东西一样。别担心，我会负责点燃引线。升空后你会发现自己仿佛在“飘浮”，但这种感觉不会一直持续。你的目标是远处湖面上的一个靶子。记得在适当的时候脱开“翅膀”开始下降，落进水里，否则……嗯，我可不卖人身保险。",
 		["Oh the horror! The tragedy! We are on the verge of a breakthrough, yet all could be lost."] = "哦，真恐怖!这是个悲剧!我们就要突破啦，但也有可能遭遇全军覆灭的惨剧。",
 		["Oh yeah, I got muffins!"] = "噢耶，我得到松饼了!",
 		["Oh yeah, I've never seen them personally, but sometimes I hear them in the distance. Keep a watchful eye out for them if you venture inside."] = "对了，我从未亲眼看过他们，但是有时候我会在远方听见他们的声音。如果你在里面冒险，睁大眼睛注意它们。",
@@ -2817,7 +2817,7 @@ McodeSTCN_Data = {
 		["Oh, if I only had a tree branch to hold up in front of me. The guards would never see me then."] = "嗯，如果我能用树枝做掩护的话，那些守卫是看不见我的。",
 		["Oh, looking for some arcane enlightenment are you? No place better then then Wizard's Sanctum in the Mage Quarter."] = "哦，想学习奥术的奥秘，是吗？没有比法师区的巫师圣所更好的地方了。",
 		["Oh, me a cook? I suppose that's true. A barmaid's got to work in the kitchens from time to time, and I've learned a few recipes over the years. Nothing too special, but they're hearty enough to fill Grok's substantial belly."] = "喔，你说我是个厨师?我想你说的没错。酒吧女服务员总是偶尔要在厨房里干活，而多年来我已经学会了一些食谱。虽然不是什么特别的菜肴，但是可以丰盛地满足葛罗克的大胃口。",
-		["Oh, most excellent! That was great fun, was it not? Little by little I've been cursing more of those disgusting Lost Ones. Soon enough I'll be ready to try it on the draenei!"] = "哦，最优秀的!那很有趣，不是吗?慢慢地我已经诅咒了那些另人讨厌的失落者。很快地我将会准备好对着德莱尼试试!",
+		["Oh, most excellent! That was great fun, was it not? Little by little I've been cursing more of those disgusting Lost Ones. Soon enough I'll be ready to try it on the draenei!"] = "哦，太棒了！那很有趣，不是吗？我已经陆续诅咒了越来越多那些讨厌的失落者。很快我就准备好在德莱尼身上试一试了！",
 		["Oh, no! My Fei Fei would never take someone else's things! He's a good dog... he just needs attention sometimes. If you give him a treat, then you see!"] = "喔，不会的!我的飞飞不会乱拿人家的东西!他是只好狗...他有时候只是需要别人的注意而已。如果你给他一个狗饼乾的话，你就知道了!",
 		["Oh, pay no mind to Buddy. He won't hurt you, he just likes to scratch now and then. He's just a big, loveable kitty. Aren't you Buddy? Yes, you are, you cute, little thing. You're mommy's little baby, that's what you are!"] = "喔，别管巴弟。他不会伤害你的，他只是有时候喜欢抓来抓去。$B$B他只是只可爱的大猫咪。$B$B对不对呀巴弟?对，没错，你最可爱了，小家伙。你是妈咪的小宝贝，你就是这样!",
 		["Oh, thank you! The pit of blackness inside of me has been lifted! I can see again... and I see the face of my savior!"] = "谢谢你!我内心的黑暗深渊已被解放，我又可以看见了...我看见救命恩人的脸庞!",
