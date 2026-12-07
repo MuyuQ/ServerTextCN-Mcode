@@ -1,8 +1,8 @@
 -- STCN DICTIONARY VERSION
 -- 窗口词典版本独立于插件版本；内容变化时递增，同内容生成保留版本。
 McodeSTCN_DictionaryInfo = {
-    version = "2026.12.07.14",
-    contentHash = "8765ba6479e8d2a21ad8443942ad8e87428c9a2c7322aa242e7c0f387b33f459",
+    version = "2026.12.07.15",
+    contentHash = "73eac75d4640d0fa483545d1f1dd39c8b8108726178a87f7b3bd593da7391392",
 }
 -- END STCN DICTIONARY VERSION
 --[[--------------------------------------------------------------------------
@@ -19,7 +19,7 @@ McodeSTCN_DictionaryInfo = {
 --]]--------------------------------------------------------------------------
 
 McodeSTCN_Data = {
-	-- 来源条数：anchor 537、extra 613、gossip 2、ms_gossip 1250、ms_npc_text 3834、ms_tc 3、quest_pkg 7、quest_trans 178、reviewed_greet 726、variants 2
+	-- 来源条数：anchor 537、extra 624、gossip 2、ms_gossip 1250、ms_npc_text 3823、ms_tc 3、quest_pkg 7、quest_trans 178、reviewed_greet 726、variants 2
 	GREET = {
 		["\"...\" The body of the tauren druid lies still and unmoving. It would seem as though he has finally passed from this world to his promised great beyond."] = "「……」$B$B牛头人德鲁伊的屍体静静地躺着，看起来他好像终於离开了这个世界。",
 		["\"Born from light\" would be a close translation for Sha'tar. It is the name we gave to the naaru who reclaimed Shattrath City from the agents of Illidan."] = "「生於圣光」会是萨塔最贴切的写照。那是我们给予那些从伊利丹密探手中夺回撒塔斯城的那鲁的名称。",
@@ -2522,7 +2522,7 @@ McodeSTCN_Data = {
 		["Looks just powerful enough to carry one gnome. Maybe two."] = "看起来刚好够载一个地精。也许可以两个。",
 		["Lorokeem, grand master alchemist and Skettis outcast, lives among the other arakkoa in the northwest portion of the lower city."] = "大链金师罗洛其恩与司凯堤斯流亡者，和一群阿拉卡一起住在阴郁城的西北方。",
 		["Lost your Rocket Pack? Have you checked your bags?"] = "弄丢了你的火箭包?你检查过你的袋子了吗?",
-		["Lots to do! Haven't been this busy since my cousin accidentally vaporized all the cloth and leather in Gnomeregan. My, it was drafty for a while! Ah, $N, those were the days..."] = "要做的事情很多!自从我的兄弟不小心蒸发了诺姆瑞根所有的衣料和皮革之後，事情便多起来了。我只能保持暂时通风!啊，$N，那些日子...",
+		["Lots to do! Haven't been this busy since my cousin accidentally vaporized all the cloth and leather in Gnomeregan. My, it was drafty for a while! Ah, $N, those were the days..."] = "好多事要做！自从我的表亲不小心把诺姆瑞根所有的布料和皮革都蒸发掉以后，我就没这么忙过。哎呀，那阵子可真是凉风嗖嗖！啊，$N，那些日子……",
 		["Lots to do, lots to do! The Union's given us deadlines and they're not the sort you want to miss!"] = "好多事要做！$B$B工会给了我们期限，错过可不是闹着玩的！",
 		["Lucan Cordell has a small shop on the canal by the Stockade. I am sure he will be able to teach you the art of enchanting."] = "鲁坎·考迪尔在监狱附近的运河边开了家小店。我相信他能教你附魔。",
 		["Lyria's the one you should talk to if you need some training. She can usually be found out behind the smithy waiting for some armor or weapon to be finished."] = "如果你需要训练，就该去找里瑞亚。她通常在铁匠铺后面，等着盔甲或武器完工。",
@@ -2544,8 +2544,8 @@ McodeSTCN_Data = {
 		["Making it out of here without a blade in your back or poison in your veins would be an accomplishment."] = "要是你能毫发无伤地离开这里，既没被人从背后捅一刀，也没中毒，那可真算得上有本事。",
 		["Maktu doesn't recognize you, $r, but he is pleased to meet you. If ever you need to buy or repair armor, look no further than Maktu."] = "玛克吐没有认出你来，$r，但他很高兴见到你。如果你需要购买或修理护甲，别找别人，要找玛克吐。",
 		["Malorne somehow manages to pick the most delicate herbs without damaging them. Certainly he is the one you should learn from. He lives just east of the Inn in Dolanaar."] = "玛洛尼总有办法采到最娇嫩的草药而不损伤它们。你当然应该向他学习。他住在多兰纳尔旅店东边不远处。",
-		["Malukaz chatters incessantly about the historical importance of this forest, but I don't have the luxury of indulging in history until our present problems are settled. I'm not saying his work here isn't important, but someone has to see to the defenses and logistics of running the hold."] = "玛鲁卡兹不断喋喋不休地讲着这个森林的历史有多重要，但我现在没有兴趣听这个历史，除非我们当前的问题解决了。$B$B我不是说他在这里的工作不重要，但要有个人去看管防御工事并掌管後勤流程。",
-		["Malygos the Spellweaver, the Lord of Magic, Master of the Blue Dragonflight. He is the blue dragon aspect, one of the most ancient creatures on Azeroth. He is said to be recovering from a madness which has lasted for millennia, but his recent actions lead me to believe that he is still far from sane. His solution to our dilemma is to search out and destroy every magic-wielding mortal on Azeroth. As the guardians of life, this has forced the red dragonflight to take action. Dragon now fights against dragon, and the fate of our frail world lies in the balance."] = "『织法者』玛里苟斯，魔法之王，蓝龙军团的主人。他是蓝龙的守护巨龙，艾泽拉斯最古老的生物之一。$B$B传说他已从持续亿万年的疯狂中苏醒，但从他最近的行径看来，我相信他还是疯的。$B$B他解决我们困境的方法就是将艾泽拉斯之中所有行始魔法的凡人找出来并杀光。$B$B作为生命的守护者，此举迫使红龙军团展开行动。$B$B龙与龙之间现在相互对抗，而我们脆弱世界的命运正危在旦夕。",
+		["Malukaz chatters incessantly about the historical importance of this forest, but I don't have the luxury of indulging in history until our present problems are settled. I'm not saying his work here isn't important, but someone has to see to the defenses and logistics of running the hold."] = "玛鲁卡兹喋喋不休地谈论这片森林在历史上的重要性，但在眼前的问题解决之前，我没有余裕沉浸于历史之中。$B$B我不是说他在这里的工作不重要，但总得有人负责防御，并处理维持要塞运转的后勤。",
+		["Malygos the Spellweaver, the Lord of Magic, Master of the Blue Dragonflight. He is the blue dragon aspect, one of the most ancient creatures on Azeroth. He is said to be recovering from a madness which has lasted for millennia, but his recent actions lead me to believe that he is still far from sane. His solution to our dilemma is to search out and destroy every magic-wielding mortal on Azeroth. As the guardians of life, this has forced the red dragonflight to take action. Dragon now fights against dragon, and the fate of our frail world lies in the balance."] = "“织法者”玛里苟斯，魔法之王，蓝龙军团的主人。他是蓝龙守护巨龙，艾泽拉斯最古老的生物之一。$B$B据说他正在从持续数千年的疯狂中恢复，但他最近的行为让我相信，他离恢复理智还差得很远。$B$B他解决我们困境的方法，是找出并消灭艾泽拉斯所有施展魔法的凡人。$B$B作为生命的守护者，红龙军团被迫因此采取行动。$B$B如今龙与龙互相争斗，我们脆弱世界的命运也悬而未决。",
 		["Malygos' most powerful agents protect the rings above. Alone, you cannot hope to defeat them. We can grant you power to call upon drakes from our dragon flights. Mounted on the back of a drake, you will be able to fly here in the Oculus and command powerful dragon magic."] = "玛里苟斯手下最强大的成员保护着上方的环。你一个人没办法打败他们。我们可以给予你得以召唤我方军团飞龙的力量。骑上一条飞龙，你就可以在奥核之眼中飞翔并且指挥强大的龙族魔法。",
 		["Manaforge Duro is the closest facility to Tempest Keep, so it handles most of the load. As you should know, overloading these manaforges causes leaks in the pipelines. The emanating energy attracts unwanted mana creatures. We've had mana creature infestations at many leak locations; Manaforge Duro is being hit the hardest at the moment."] = "法力熔炉杜罗是离风暴要塞最近的设备，所以它承载大部份的负荷。$B$B你该知道，这些法力熔炉如果超载会让管线造成漏洞。放射能量吸引了有害的法力生物。我们在许多漏洞地点都有生物侵扰的问题;法力熔炉杜罗目前最受打击。",
 		["Manaforge Ultris, of course! Where have you been? The manaforge was overloaded and created a huge explosion. It left a tear in reality and now void creatures have been pouring in through it. You can see them all over the place towards the northeast."] = "法力熔炉奥崔斯，当然!你去哪了?$B$B法力熔炉已负荷过多并造成了巨大的爆炸。它在现实中留下了一个破洞而现在虚无生物都从里面倾巢而出。你可以在东北方看到他们散布各地。",
@@ -2556,7 +2556,7 @@ McodeSTCN_Data = {
 		["Many changes come to the land and water: you, them... much change. Kamagua's way of life is threatened by these changes. What will you do?"] = "这片土地和水源受到了许多改变:包括你，包括他们…很大的改变。$B$B这些改变威胁到了卡玛廓的生存方式。换做是你会怎么做?",
 		["Many have been lost to the seas. I, and the wisps, are charged with looking for those souls."] = "许多人在大海中失去了身影。我，以及这些幽光，则负责寻找那些灵魂。",
 		["Many have come to this sanctuary, few have left."] = "许多人来到这座圣所，离开的却寥寥无几。",
-		["Many have fallen within Valhalas and their corpses are a testament to the strength of our ways. Will your bones litter this place of honor and battle as well, $N?"] = "许多人在英灵殿中逝去，他们的屍体成为我们力量考验的一部份。$B$B你也愿意将骸骨留在这个力量与战斗的殿堂吗，$N?",
+		["Many have fallen within Valhalas and their corpses are a testament to the strength of our ways. Will your bones litter this place of honor and battle as well, $N?"] = "许多人在英灵殿中倒下，他们的尸体证明了我们这种方式的力量。$B$B你的骸骨也会散落在这片荣耀与战斗之地吗，$N？",
 		["Many of the supplies the tailors need come by way of Darnassus. It is not surprising that they all moved there to work. If you wish to be a tailor then you best head to Darnassus."] = "裁缝需要的许多材料都经由达纳苏斯运来，难怪他们都搬去那里工作了。如果你想当裁缝，最好去达纳苏斯。",
 		["Many tests await a paladin of the Light, $N. Be assured, our paths will cross many times in the future if you remain passionate and hold to those virtues that we praise."] = "圣光的圣骑士要经受许多考验，$N。只要你有热忱、坚守我们称颂的美德，我们的道路必将一再交汇。",
 		["Many years ago, my men and I followed the wizard Khadgar and the paladin Turalyon to this world. Our sole aim was to annihilate the orcs and their vile kin. Yet something went terribly wrong in the final hours of our war. Ultimately, this dark world was ripped asunder - and my dear friends were lost to the void."] = "许多年前，我和我的人追随巫师卡德加和圣骑士图拉扬来到这个世界。我们唯一的目的就是彻底消灭兽人和他们邪恶的同类。但是在我们战役的最後几个小时发生了严重的错误。$B$B最後，这个黑暗世界分崩离析 - 我亲爱的朋友都消失在虚无中。",
@@ -2565,7 +2565,7 @@ McodeSTCN_Data = {
 		["Mark my words, these forsaken fools will be the death of us all!"] = "记住我的话，这些该死的蠢货迟早会害死我们所有人！",
 		["Marlgen... One of the jailors. He has the key to my bonds."] = "玛尔根……他是一个狱卒。他应该有那把钥匙。",
 		["Mary Edras is the one you want. She's set up at the inner ring of the Rogues' Quarter."] = "玛丽·艾塔斯就是你要找的人。她就在盗贼区的内环。",
-		["Master Nesingwary has a big hunt ahead of him. I find helping him prepare for a day in the jungle is much more relaxing than helping him ready for combat. Although I do miss some of those glorious moments on the battlefield."] = "奈辛瓦里要出去狩猎。我发现帮助他做丛林狩猎的准备工作比做战争准备的工作轻松多了。尽管我错过了战场上的光辉岁月。",
+		["Master Nesingwary has a big hunt ahead of him. I find helping him prepare for a day in the jungle is much more relaxing than helping him ready for combat. Although I do miss some of those glorious moments on the battlefield."] = "奈辛瓦里大师马上要进行一场大型狩猎。我觉得帮他准备一天的丛林之行，比帮他准备战斗要轻松得多。虽然我确实怀念战场上的一些光辉时刻。",
 		["Master Pyreanor can be found among Thrall's advisors in his fortress, Grommash Hold, in the Valley of Wisdom."] = "你可以在智慧谷，葛罗玛许堡，索尔的顾问群中找到大师皮礼诺。",
 		["Master Woo Ping has mastered nearly every weapon known to man. He is especially deadly with his sword techniques. He spends a good deal of time over in the Weller's Arsenal waiting on new shipments of weapons to arrive if you need some training."] = "吴平大师精通几乎所有人类已知的武器，他的剑术尤其致命。如果你需要训练，他常在维勒武器店等待新一批武器到货。",
 		["Master craftsman Omarion just vanished one night. Like a toot in the wind... Poof! Gone! Bah, now I'm the only one left to craft the goods for the boys on the front lines."] = "在某个夜里工匠大师欧玛利安突然消失了。就像风中的号角声...咻!消失了!呸，现在只剩下我一个人帮前线的战士们铸造东西了。",
@@ -2574,7 +2574,7 @@ McodeSTCN_Data = {
 		["Matters of such an official nature are only handled in Darnassus. You must travel there to begin the process of your guild's creation."] = "官方事宜只能送交达纳苏斯处理。你必须前往那儿去创建自己的公会。",
 		["Mau'ari know why you seek her out... Bring me da E'ko you find in the world, an' I can transform it for you."] = "玛艾里知道你为什么找她...$B$B带给我你找到的魂精，我就会为你转换它。",
 		["Mawurrgggl, gurgl lur!"] = "咕噜咕，哺呣噜咕噜，咕噜咕咕噜!",
-		["May Cenarius guide you, $c. I am here in this corrupt land with my sisters on a mission of great importance to the Cenarian Circle. But only those who are powerful enough I ask speak to me about such matters--to send a lesser being would be folly."] = "愿塞纳留斯指引你，$c。$B$B我和我的姐妹身负重任，从塞纳里奥议会来到这片被污染的土地。但是在我询问的人中，只有那些足够强大的人才告诉我说─派遣能力较低的人是愚蠢的做法。",
+		["May Cenarius guide you, $c. I am here in this corrupt land with my sisters on a mission of great importance to the Cenarian Circle. But only those who are powerful enough I ask speak to me about such matters--to send a lesser being would be folly."] = "愿塞纳留斯指引你，$c。$B$B我和姐妹们来到这片被污染的土地，执行一项对塞纳里奥议会极其重要的任务。但我只请足够强大的人来和我谈这件事——派遣能力不足的人去执行任务是愚蠢的。",
 		["May Elune walk with you, $c. The Temple of the Moon has come to help the troubled citizens of Auberdine."] = "愿月神与你同在，$c。月亮神殿已经来帮助奥伯丁饱受煎熬的居民了。",
 		["May da spirits protect you mon."] = "愿灵魂保佑你。",
 		["May de spirits guide ya, $c."] = "愿灵魂指引你，$c。",
@@ -2588,11 +2588,11 @@ McodeSTCN_Data = {
 		["May the spirits guide you, $r."] = "愿灵魂指引你，$r。",
 		["May the winds guide you, $N."] = "愿风引导你，$N。",
 		["May your skills in smelting dark iron serve you well, $N. But do not let your knowledge corrupt you... as it corrupted us."] = "愿你能得心应手地应用熔炼黑铁的技能，$N。但是不要让你的知识使你堕落……就像我们一样堕落了。",
-		["Maybe Saru Steelfury will teach you to make an axe as good as mine some day. Find him at The Burning Anvil in the Valley of Honor down the path to the right past Red Canyon Mining."] = "跟燃烧的铁砧的萨鲁·钢怒谈谈。沿着红石谷矿业工会右边的道路走到尽头，去那的荣誉谷找他吧。",
+		["Maybe Saru Steelfury will teach you to make an axe as good as mine some day. Find him at The Burning Anvil in the Valley of Honor down the path to the right past Red Canyon Mining."] = "也许有一天，萨鲁·钢怒会教你打造出和我的斧头一样好的武器。到荣誉谷的燃烧的铁砧去找他：经过红石谷矿业工会后，沿右边的小路走。",
 		["Maybe this wasn't the best place for a shop after all..."] = "也许这里终究不是开店的好地方……",
 		["Meat, skin, bones... a good hunter lets nothing go to waste. Every scrap of leather can be salvaged, perhaps to reinforce an ally's armor. Thus, each of us is strong alone, but together we become invincible."] = "肉、兽皮、骨头……好的猎人是不会浪费任何东西的。每块兽皮都有利用价值，也许能用来增强盟友的武器装备。单独来看，我们每个人都很强大，但是团结在一起我们就无敌了。",
 		["Memories of this temple shroud my mind like a thick haze, yet I cannot assemble them into a coherent story. This place meant something to me once. Until I can restore that memory, I will feel as though a part of me is missing. Perhaps the draenei can help me recover what I've lost."] = "这座神庙的回忆像一层厚厚的雾气覆盖了我的心灵，但我不能把它们拼凑成一个有条理的故事。这个地方曾对我而言有着某种意义。除非我可以重拾记忆，否则我会觉得一部分的自己不见了。$B$B或许德莱尼可以帮我想起我所遗忘的事情。",
-		["Men -- can't live with them, can't live without them. Well, you can... but it's just really boring."] = "人 -- 没办法不靠着它们活下去，没办法离开它们。嗯，你可以...但那真的很无聊。",
+		["Men -- can't live with them, can't live without them. Well, you can... but it's just really boring."] = "男人——和他们一起生活不行，没有他们也不行。嗯，其实没有他们也可以……只是会很无聊。",
 		["Metal, as with all things, should be used in balance with nature. Karn Stonehoof has a smithy setup near the pond on the lower rise. Seek out his wisdom."] = "金属和万物一样，使用时应与自然保持平衡。卡恩·石蹄在下层高地的水池旁设了个铁匠铺。去听听他的教诲吧。",
 		["Metzen's eyes light up with reindeer joy as you sprinkle the dust on him. He shakes his antlers at you and breathes out a heavy sigh of what sounds like relief. Around you, magical energy begins to swell. It would seem that something's about to happen!"] = "当你把麋鹿粉洒在梅特森身上时，它的双眼中充满了喜悦之情。它朝着你摇了摇鹿角，并发出了沉重的叹息声，听起来像是如释重负的样子。$B$B你感觉到身边有魔法能量的涌动，一定是有什么事情就要发生了!",
 		["Mhrrumph rummrhum phurr!"] = "嗯呼嗯嗯嗯呼呼?",
@@ -2607,7 +2607,7 @@ McodeSTCN_Data = {
 		["Mildred Fletcher may be found within the infirmary in the northeastern section of the lower city."] = "你也许可以在阴郁城东北区的医院内找到米欧瑞德·伏莱齐。",
 		["Mind you, this part I learned later because I wasn't out there at the time. When they ratcheted up the suction on the pump, up came pieces of a robot that looked like a gnome! Of course the fools worked night and day to put it back together without telling us. This is when we lost communication with the pumping station."] = "提醒你，因为我当时并不在那里，所以这个部分是我後来才知道的。$B$B当他们一步步将抽取管连结上帮浦时，吸上来了一只看起来像是地精的机器人!当然，这些傻蛋没有知会我们，就日夜加工地把东西组装起来。$B$B我们就是在这时候与帮浦站失去连络。",
 		["Miners trainers and supplies are found in the All that Glitters Prospecting Co. in the Magus Commerce Exchange, northwest Dalaran."] = "你可以在西北边魔导师贸易区的亮晶晶探勘公司找到矿工训练师和供应商。",
-		["Mirren and I are two of the very best hunters on either side of the Dark Portal. Stick around, you might learn a thing or two."] = "麦伦和我不论在黑暗之门的那一方都是最优秀的猎人。多多留意，你就会学到一些东西。",
+		["Mirren and I are two of the very best hunters on either side of the Dark Portal. Stick around, you might learn a thing or two."] = "麦伦和我，无论是在黑暗之门哪一边，都是最优秀的猎人之一。留下来仔细看看，你或许能学到一两招。",
 		["Mmmmm food. It's not too long of a run, but you need to head north to Orgrimmar and ask one of the grunts there."] = "嗯，美食。跑过去不算太远，往北去奥格瑞玛，问问那里的卫兵吧。",
 		["Mmrrglglglg? Glbmr brmmrggl glmrrbmrgl. Grglgrlbrr mrgl!!!"] = "呣噜咕噜咕噜咕噜咕?咕噜哺呣噜，哺噜呣咕噜，咕噜呣噜哺呣咕噜。$B$B咕噜咕噜咕噜哺噜，呣噜咕噜!!!",
 		["Moa'ki Harbor is blessed with two great sea turtles: Walker of Waves and Green Island. They swim between Unu'pe and Kamagua."] = "默亚基港多亏有两只巨海龟:波涛行者与绿岛。他们悠游於昂纽沛与卡玛廓之间。",
@@ -2617,8 +2617,8 @@ McodeSTCN_Data = {
 		["Mooranta can help you learn skinning. She can be found just outside the Thunder Bluff Armorers on the middle rise."] = "莫兰塔可以教你剥皮。她就在中部高地的雷霆崖防具店外面。",
 		["Morganus the stable master can be found out in front of the stables strangely enough."] = "说也奇怪，兽栏管理员莫加努斯就在马厩外面。",
 		["Most dragons would fear to tread here, $r. What could possibly bring a mortal to such a treacherous place?"] = "许多龙族都惧怕踏上此地，$r。$B$B什么样的理由能把一个凡人带到如此险恶之地?",
-		["Most of my brethren are disdainful of the Horde's \"barbaric\" ways, and I once counted myself among them. When I was first ordered to this somewhat humid and... fragrant place, I cursed my lot in life. During my studies, however, I grew to appreciate my surroundings. It has a certain charm, don't you think? ...you wouldn't be interested in my studies, of course, not being a mage yourself."] = "我的兄弟当中大部分的人对於部落的「野蛮」方式很引以为傲，而我曾经也是他们其中的一员。当我第一次指挥这个有点潮湿且…芳香的地方时，我诅咒我的运气。$B$B然而，在我进行研究的这段期间，我渐渐喜欢上我身处的环境。这地方很迷人，你不觉得吗?$B$B……当然，你不会对我的研究有兴趣，你本身并不是位法师。",
-		["Most of my brethren are disdainful of the Horde's \"barbaric\" ways, and I once counted myself among them. When I was first ordered to this somewhat humid and... fragrant place, I cursed my lot in life. During my studies, however, I grew to appreciate my surroundings. It has a certain charm, don't you think? Ah, and my studies, of course, were to allow other mages to return here with a spell. Shall I teach you?"] = "我的兄弟当中大部分的人对於部落的「野蛮」方式很引以为傲，而我曾经也是他们其中的一员。当我第一次指挥这个有点潮湿且...芳香的地方时，我诅咒我的运气。$B$B然而，在我进行研究的这段期间，我渐渐喜欢上我身处的环境。这地方很迷人，你不觉得吗?$B$B啊，当然，还有我的研究，可以让其他的法师使用法术回到这里。我教你好吗?",
+		["Most of my brethren are disdainful of the Horde's \"barbaric\" ways, and I once counted myself among them. When I was first ordered to this somewhat humid and... fragrant place, I cursed my lot in life. During my studies, however, I grew to appreciate my surroundings. It has a certain charm, don't you think? ...you wouldn't be interested in my studies, of course, not being a mage yourself."] = "我的同胞中大多数人都看不起部落的“野蛮”方式，我曾经也是其中之一。刚被派到这个有些潮湿且……芳香的地方时，我诅咒自己的命运。$B$B然而在研究期间，我逐渐欣赏起周围的环境。这里自有一番魅力，你不觉得吗？$B$B……当然，你不是法师，不会对我的研究感兴趣。",
+		["Most of my brethren are disdainful of the Horde's \"barbaric\" ways, and I once counted myself among them. When I was first ordered to this somewhat humid and... fragrant place, I cursed my lot in life. During my studies, however, I grew to appreciate my surroundings. It has a certain charm, don't you think? Ah, and my studies, of course, were to allow other mages to return here with a spell. Shall I teach you?"] = "我的同胞中大多数人都看不起部落的“野蛮”方式，我曾经也是其中之一。刚被派到这个有些潮湿且……芳香的地方时，我诅咒自己的命运。$B$B然而在研究期间，我逐渐欣赏起周围的环境。这里自有一番魅力，你不觉得吗？$B$B啊，当然，我的研究是为了让其他法师能够用法术回到这里。要我教你吗？",
 		["Move along unless you've got business with the fleet."] = "除非你有事找舰队，否则就走开。",
 		["Move along, citizen. There is nothing to see here."] = "快点离开，居民。没有什么好看的。",
 		["Move along, rube."] = "走开，乡巴佬。",
