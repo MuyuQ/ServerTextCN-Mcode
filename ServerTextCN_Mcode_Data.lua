@@ -1,8 +1,8 @@
 -- STCN DICTIONARY VERSION
 -- 窗口词典版本独立于插件版本；内容变化时递增，同内容生成保留版本。
 McodeSTCN_DictionaryInfo = {
-    version = "2026.12.07.7",
-    contentHash = "9bccbaa1204aa4e43c270085ed6cd90c76b86b6cfb7cc8660a798290616c0e05",
+    version = "2026.12.07.8",
+    contentHash = "48ada820e8fed9d38924ecf94f767388a11a0de9d2ce114d149142e633486cb1",
 }
 -- END STCN DICTIONARY VERSION
 --[[--------------------------------------------------------------------------
@@ -19,7 +19,7 @@ McodeSTCN_DictionaryInfo = {
 --]]--------------------------------------------------------------------------
 
 McodeSTCN_Data = {
-	-- 来源条数：anchor 537、extra 541、gossip 2、ms_gossip 1250、ms_npc_text 3906、ms_tc 3、quest_pkg 7、quest_trans 178、reviewed_greet 726、variants 2
+	-- 来源条数：anchor 537、extra 552、gossip 2、ms_gossip 1250、ms_npc_text 3895、ms_tc 3、quest_pkg 7、quest_trans 178、reviewed_greet 726、variants 2
 	GREET = {
 		["\"...\" The body of the tauren druid lies still and unmoving. It would seem as though he has finally passed from this world to his promised great beyond."] = "「……」$B$B牛头人德鲁伊的屍体静静地躺着，看起来他好像终於离开了这个世界。",
 		["\"Born from light\" would be a close translation for Sha'tar. It is the name we gave to the naaru who reclaimed Shattrath City from the agents of Illidan."] = "「生於圣光」会是萨塔最贴切的写照。那是我们给予那些从伊利丹密探手中夺回撒塔斯城的那鲁的名称。",
@@ -2624,12 +2624,12 @@ McodeSTCN_Data = {
 		["Move along, rube."] = "走开，乡巴佬。",
 		["Move along. Nothing to see here."] = "往前走。这里没什么好看的。",
 		["Mphmm rmphhimm rrhumghph?"] = "嗯呼嗯嗯嗯呼呼?",
-		["Mr. Combs, the ship's engineer and quartermaster, can furnish you with whatever supplies you might require. He is a fair tinker, too, if your gear is in need of repair."] = "这艘船的工程师及军需官，康伯斯先生，可以提供任何你可能需要的物品。要是你的引擎需要维修的话，他也是一位技术不错的修补工。",
+		["Mr. Combs, the ship's engineer and quartermaster, can furnish you with whatever supplies you might require. He is a fair tinker, too, if your gear is in need of repair."] = "船上的工程师兼军需官康伯斯先生可以提供你所需的补给。如果你的装备需要修理，他的修补手艺也不错。",
 		["Mr. Floppy and I went for a walk, but then we got lost and I was really scared, cause there were these wolves, you know, and they chased us, but then I saw this tower and Mr. Floppy and I hid here and the wolves finally went away after a while and it was terrible and now we don't know how to get back home."] = "软绵绵先生和我出来散步，但我们却迷了路。我真的好害怕，你知道的，这里有狼，它们一直追着我们，但我看见了这座塔。我和软绵绵先生就躲在这里，直到那些狼离去。那真的好恐怖，而且我现在不知道该怎么回家。",
 		["Mrfrrmrfrmrrr! <The geist clears his throat.> Yes?"] = "咳咳咳咳!$B$B<魂屍清了清他的喉咙。>$B$B有事吗?",
 		["Mrglrglrglrgl... glrgl?"] = "呣噜咕噜咕噜咕噜…咕噜咕噜?",
 		["Ms. Pomeroy gathers herbs for an Alchemist who lives up in the hills between Northshire and Stormwind. Check for her at his cottage and see if she'll show you the profession."] = "博米洛伊女士为住在北郡和暴风城之间山上的一名炼金师采集草药。去他的住所找她，看看她是否愿意教你这门专业。",
-		["Mumman has set up her humble shop near the main entrance of the city, just past the inn. A fine cook, that one."] = "慕曼已经在城市的主要入口附近开了她简陋的商店，就在旅店再过去的地方。绝妙小厨，那一间。",
+		["Mumman has set up her humble shop near the main entrance of the city, just past the inn. A fine cook, that one."] = "慕曼在城里主要入口附近开了一家简朴的小店，就在旅店过去一点的地方。她可是个好厨师。",
 		["My Gizmotic Almanacotron says that we should beat the goblins by twenty seconds more than we did last time!"] = "我的资料分析师认为这次我们会比上次的纪录提高二十秒！",
 		["My S.T.O.U.T. is more than just a target for throwing steins, it's a valuable training asset. If you can hit S.T.O.U.T. you can probably hit anything! Just try not to hit me."] = "我的S.T.O.U.T.不只是丢掷啤酒杯的目标，它还是个贵重的训练资产。如果你能击中S.T.O.U.T.，你就能击中所有的东西!$B$B只要别击到我就好。",
 		["My advice is no good to ye unless ye're ridin' a tournament mount. Equip a lance and grab a tournament mount outside yer faction's pavilion."] = "如果你没骑上一只联赛坐骑，我对你建议也没什么用。$B$B装备一把长枪并从你阵营亭阁外找到一只联赛坐骑。",
@@ -2659,7 +2659,7 @@ McodeSTCN_Data = {
 		["My hatred is strong <snort>, but the time is right to tell you a tale, $r. Long ago a battle took place between gods. Agamaggan, our great boar god, fell to the earth after being defeated in the War of the Ancients, his blood raining down and his bones torn asunder. <snort> Great thorns reached up out of the earth where his blood touched the ground, and his skull adorns one of the caverns to the south."] = "我怀着深深的仇恨<哼>，但是是时候告诉你了，$r。$B$B很久之前，众神之间爆发了一场战争。我们伟大的野猪神阿迦玛甘在先祖之战中战败，鲜血四溅，骨肉横飞。<哼>$B$B当他的鲜血流到地面上时，巨大的荆棘破土而出，他的头颅装饰着此地以南的洞穴。",
 		["My husband's been missing for days. We went on this pilgrimage together; we were supposed to finish it together. All this worry has gotten me tapping into mana crystals more often than I really should."] = "我的丈夫失踪好几天了。我们一起去朝圣，本来是要一起结束的。$B$B这样的担心让我比平常更常汲取法力水晶。",
 		["My job consists of one task and one task only: ensuring that the West Sanctum runs smoothly. You'll have to excuse my temper but, as you can see, the situation here is a bit out of hand."] = "我的工作包含一个任务也只是唯一的任务:确定西部圣所正常运作。$B$B你要原谅我脾气这么差但是，如你所见，这里的状况已经有点失控了。",
-		["My job is to care for these poor souls. I accept the help of any willing to lend a hand, be they Aldor or Scryer. We are so understaffed, I wouldn't turn an ogre away if they knew how to apply a tourniquet. The politics of the city are of little matter to me."] = "我的工作是照顾可些可怜的灵魂。我接受任何乐於帮助的人，不管他们是奥多尔或占卜者。$B$B我们人手很不足，如果有巨魔知道怎么使用止血带我也不会拒绝他的。我不太在意这个城市的政治倾向。",
+		["My job is to care for these poor souls. I accept the help of any willing to lend a hand, be they Aldor or Scryer. We are so understaffed, I wouldn't turn an ogre away if they knew how to apply a tourniquet. The politics of the city are of little matter to me."] = "我的工作是照顾这些可怜的灵魂。我接受任何愿意伸出援手之人的帮助，不管他们是奥多尔还是占卜者。$B$B我们人手非常不足，就算是食人魔，只要知道怎么用止血带，我也不会拒绝。我不怎么在意城里的政治。",
 		["My job title is Waste Management Specialist."] = "我的职务是废物处理专家。",
 		["My knowledge of Jewelcrafting I will share with you."] = "我将与你分享我的珠宝设计知识。",
 		["My knowledge of night elf lore is limited, but it is said long ago--back when the night elves still held sacred the art of arcane spell casting--that Azshara was the greatest of their kind. A beautiful woman they named queen. Sadly, it was her addiction to the arcane that would one day be the catalyst for the most devastating events in this world's history."] = "我对夜精灵的了解有限，但是据说很早以前─当夜精灵还掌握着神秘法术时─艾萨拉便是其中的佼佼者，她年轻美貌，是夜精灵的女王。不幸地是，正是她对魔法的痴迷才导致历史上最具破坏性事件的发生。",
@@ -2678,8 +2678,8 @@ McodeSTCN_Data = {
 		["My question to you is this, $c: Which of the Aspects created by the titans became the nefarious creature known as Deathwing?"] = "我想问你，$c:$B在泰坦创造的守护巨龙中，是谁後来变成了被称作死亡之翼的邪恶生物?",
 		["My shift's almost over. Can't wait to catch some shut-eye, know what I mean?"] = "我的轮值时间总算要到了，等不及要赶紧去眯一下，你懂吗?",
 		["My sight is filled with visions of events taking place throughout the world and ones that may yet happen. Many of them are grim, but we needn't believe they are incapable of changing."] = "我的视线布满着在世界各地正在发生，以及可能会发生的各种事。当中许多都很糟糕，不过我们需要相信他们是会改变的。",
-		["My sister Silanna is naive to the growing danger in these woods. But like it or not, as soon as I get this wagon loaded we're moving within the city walls. It appears that I've got more bags here than I need. Perhaps you could make use of them."] = "我的姐妹希丽安娜天真的不知这些树林之增长中的危险。但是喜欢与否，当这些运货马车装载完毕时我们将移往城墙内。$B$B看起来我这里的袋子比我需要的还多。或许你能利用他们。",
-		["My sisters and I have come down from the Stonetalon Mountains to put to rest a tragedy from ages past. Unfortunately, we are not powerful enough to accomplish our goals on our own and now seek mortals such as yourself to aid us. If you are powerful enough, then we have much to discuss, $c. If you are not, then, for your safety, I will leave the details of my mission out of our conversation."] = "我和我的姐妹从石爪山脉来到这儿，想要终止数年来的悲剧。不幸的是，我们还不够强大，无法独立完成目标，想向你这样的人寻求帮助。$B$B如果你足够强大，我们就谈谈任务的详细情况，$c。如果你还不够强大，那么，为了你的安全着想，就到此为止吧。",
+		["My sister Silanna is naive to the growing danger in these woods. But like it or not, as soon as I get this wagon loaded we're moving within the city walls. It appears that I've got more bags here than I need. Perhaps you could make use of them."] = "我的姐妹希丽安娜天真地没有察觉这些树林里日益增长的危险。不过，不管她愿不愿意，只要把这辆车装好，我们就搬到城墙里面去。$B$B看来我这里的袋子比需要的多。也许你能用得上。",
+		["My sisters and I have come down from the Stonetalon Mountains to put to rest a tragedy from ages past. Unfortunately, we are not powerful enough to accomplish our goals on our own and now seek mortals such as yourself to aid us. If you are powerful enough, then we have much to discuss, $c. If you are not, then, for your safety, I will leave the details of my mission out of our conversation."] = "我和姐妹们从石爪山脉下来，想要平息久远年代的一场悲剧。不幸的是，我们自己的力量不足以完成目标，现在正寻找像你这样的凡人帮忙。$B$B如果你足够强大，我们有很多事可以商量，$c。如果你的力量还不够，为了你的安全，我就不在这次谈话中透露任务的细节了。",
 		["My sisters and I welcome you, $r."] = "我和姊妹们欢迎你，$r。",
 		["My son could design a faster car than that clunky goblin junk heap!"] = "我儿子设计的车都比那堆笨重的地精破铜烂铁跑得快！",
 		["My son, Taelan, was only a child when I was found guilty of treason and banished from the Alliance to live a life in exile. I chose to remain here so that I could watch over him; to somehow insure that he would grow up an honorable man. As I had hoped, he took my place as lord of Mardenholde; but in a cruel twist of fate, joined the ranks of the Scarlet Crusade. He is now their Highlord, $r."] = "当我以叛国罪被放逐离开联盟过着流放的生活时，我的儿子泰兰还是个小孩。我待在这儿就是为了看着他长大，让他成为一个可敬的人。$B$B正如我期望的那样，他接替我的位置，成为玛登霍尔德的领主，但是命运是如此残酷，他加入了血色十字军的队伍。现在他成了十字军的高级统领，$r。",
@@ -2708,11 +2708,11 @@ McodeSTCN_Data = {
 		["Need supplies for the field?"] = "需要补给品吗?",
 		["Need to requisition some supplies?"] = "需要补充一些用品吗?",
 		["Need your blade sharpened, or perhaps a new weapon? Better safe than sorry..."] = "需要将你的刀身磨利，还是选一种新武器?有备无患...",
-		["Needlework requires a steady hand. And patience... above all, patience."] = "缝纫需要嫺熟的手法，以及……也是最重要的，耐性。",
+		["Needlework requires a steady hand. And patience... above all, patience."] = "缝纫需要一双稳当的手，也需要耐心……最重要的是耐心。",
 		["Negotiations? NEGOTIATIONS! Allow me to make our stance perfectly clear. We are a free people, able to do whatever we want and come and go as we please. The Cenarion Expedition does not own this mountain range. There will be no negotiations! Now, go back to the druids and tell them that we will continue to do as we please."] = "谈判?谈判!$B$B让我把我们的立场说清楚。我们是一支自由的民族，能够做我们想要做的事并随意来去。塞纳里奥远征队不拥有这条山脉。$B$B没有谈判!现在，回到德鲁伊那里告诉他们我们将继续想做什么就做什么。",
 		["Neither you nor I could possibly imagine the pain an individual suffers when their soul is ripped from their body. They are not dead and by no means are they alive. Instead, they walk the land, servants of those that bind them to this world. Lord Razelikh, demonic overlord of these lands, enslaved them all. Nine he took for his own, placing stones of binding near the Dark Portal. The remaining nine were divided up between his subordinates."] = "你和我都无法想像当他们的灵魂被强行从躯体中剥离出来的时候有多么痛苦。他们没有死，但是他们也不是活着的。他们成为了一具具行屍，只会听从主人发号施令。$B$B干出这些惨绝人寰的事情的就是这里的恶魔领主拉瑟莱克，他把我的战友都变成了奴隶。其中的九个被他绑定在黑暗之门附近，其余的九个则被他的爪牙们瓜分。",
 		["Nethergarde keep always needs more supplies - supplies to help our mages in their research, and supplies to keep our defenders in top fighting shape."] = "守望堡总是需要更多补给——供我们的法师研究所用的补给，以及让守军保持最佳战斗状态的补给。",
-		["Never leave home without ample supplies of flash powder, especially when working with others. I guarantee someone will run out every time. When the choice comes down to handing out materials or letting the poor sap die, I help... most of the time."] = "你出门一定要携带充足的闪光粉，尤其当你要跟许多人一起工作时。我保证每次都会有人用光闪光粉。 当你面临要借他闪光粉还是看着那个可怜的笨蛋死亡的时候，我希望大部分的时候你会……。",
+		["Never leave home without ample supplies of flash powder, especially when working with others. I guarantee someone will run out every time. When the choice comes down to handing out materials or letting the poor sap die, I help... most of the time."] = "出门时一定要带足闪光粉，尤其是和别人一起行动的时候。我保证每次都会有人把它用光。等到必须在分给他材料和看着那个可怜的家伙送命之间做出选择时，我会帮忙……大多数时候会。",
 		["Never look these Broken directly in the eyes. I think they can suck the soul right out of you if they're so inclined!"] = "绝不能直接注视这些破碎者的眼睛。我认为他们能把你的灵魂直接吸出来，如果他们想要的话!",
 		["Never trust the Sunreavers. They are hard at work undermining us in the eyes of our Argent Crusade allies."] = "永远别相信夺日者。他们致力於暗中破坏我们在银白十字军盟友眼中的形象。",
 		["New this year: the PX-238 Winter Wondervolt. Step on up and don't be shy! And sign these forms before you try it, we're still working a few bugs out of this thing..."] = "年度新款:PX-238冬幕欢乐制造器。靠过来，别害羞!$B$B不过在你尝试之前先签一下这些表格，我们还在努力找出这东西的一些小问题……",
@@ -2723,7 +2723,7 @@ McodeSTCN_Data = {
 		["No better place to learn First Aid than under the watchful eye of Shaina Fuller at the Cathedral of Light. To get there, just look for the yellow rooftops, or the towering spire of the Cathedral itself which you can see from almost anywhere in the city."] = "学习急救最好的地方，就是在圣光大教堂接受珊娜·弗勒的悉心指导。去那里只要找黄色的屋顶，或者大教堂高耸的尖顶就行，城里几乎到处都能看到。",
 		["No doubt you are another inept simpleton sent from the Dark Lady to train under her champion. <Nathanos sighs.> I've sent every one of you back to her in pieces, I don't see why it will be any different this time. Mine, however, is not to question why, but instead to do as the Dark Lady bids."] = "毫无疑问，你是黑暗女王派来接受训练的又一个无能的白痴。$B$B<纳萨诺斯叹息着。>$B$B我每次都得把你们的屍体运回去给她，我想这次也不会有什么例外。$B$B但是，我并不会问什么，我只按照黑暗女王的吩咐办事。",
 		["No greater freedom than to soar through the skies, $c. What can I do for you today?"] = "没有什么是比翱翔天空更自由的事，$c。有什么需要我帮忙的吗?",
-		["No luck with the Twilight's Hammer deserter? Check the mountains to the southeast thoroughly. There are numerous rumors of a mysterious hermit living there."] = "暮光之锤的事情没有什么进展?去搜索一下东南面的山岭吧。传言说那里居住着一个神秘的隐士。",
+		["No luck with the Twilight's Hammer deserter? Check the mountains to the southeast thoroughly. There are numerous rumors of a mysterious hermit living there."] = "还没找到暮光之锤逃兵的线索吗？仔细搜索东南面的山岭吧。有许多传闻说，一位神秘的隐士住在那里。",
 		["No one builds it faster, cheaper, and better than the Blastbolt brothers!"] = "没人能比爆栓兄弟盖得更快、更便宜，盖得更棒!",
 		["No one really knows who made the Darkmoon Cards or what their true purpose is, but I can tell you that they have been found all over Azeroth, usually in the hands of a villain attempting to unlock their mysteries."] = "没有人知道谁制作了暗月卡片，或者他们真正的意图是什么，但是我可以告诉你，在艾泽拉斯各地都可以找到它们，尤其是在那些试图揭开它秘密的邪恶怪物手中。",
 		["No one's ever stolen anything out of here. Not in the whole history of... the whole history!"] = "从来没人能从这里偷走东西。打从有史以来……从来没有！",
@@ -2733,10 +2733,10 @@ McodeSTCN_Data = {
 		["No part of the animals we hunt is wasted."] = "我们没有浪费狩猎而得的动物的任何一部分。",
 		["No snooping around, friend. If you're looking to buy Crown holiday goods, you'll have to do it at the Lovely Merchant in the city."] = "朋友，别在这里东张西望。$B$B要买王冠化学制药公司的节日商品，请去城里的可爱商品商人那里。",
 		["No time to talk -- I have work to do!"] = "没时间聊天，我还有活要干！",
-		["No, $N, you did not. I do not fault you, however, as yours is a mind much like mine was as a youth: Impetuous, rebellious, and often without a single coherent thought! Traits I can no longer afford to express. Enough lamenting. $R, I have a task for you; one that you may not survive."] = "不，$N，你没有。我没找你茬，但是你跟年幼的我非常相似:冲动、叛逆、思维缺乏连贯性!这些特点在我身上已经荡然无存。$B$B悲伤够了。$R，我有个任务要你完成;或许你会在执行任务过程中丧命。",
-		["No, I'm the intellectual one, and I am not to be taken lightly. I could brew a healing potion from dishwater and dandelions, although that's not something I'll show you! Anyhow, if you'd like to make a purchase, please speak with Patricia."] = "不，我可是个聪明人，我不会这么轻易就被说动。我可以用洗碗水和蒲公英做出治疗药水，不过那可不是我要让你见识的东西!$B$B总之，如果你想买东西，请洽派翠西亚。",
+		["No, $N, you did not. I do not fault you, however, as yours is a mind much like mine was as a youth: Impetuous, rebellious, and often without a single coherent thought! Traits I can no longer afford to express. Enough lamenting. $R, I have a task for you; one that you may not survive."] = "不，$N，你没有。不过我不怪你，因为你的心性很像我年轻的时候：冲动、叛逆，脑子里常常连一个完整的念头都没有！这些特性如今我再也不能任由它们表现出来了。$B$B感慨够了。$R，我有个任务交给你，你可能会没命。",
+		["No, I'm the intellectual one, and I am not to be taken lightly. I could brew a healing potion from dishwater and dandelions, although that's not something I'll show you! Anyhow, if you'd like to make a purchase, please speak with Patricia."] = "不，我才是那个聪明人，别小看我。我能用洗碗水和蒲公英配出治疗药水，不过我可不会让你见识！$B$B总之，如果你想买东西，请找派翠西亚。",
 		["No, Longears isn't my real name. And I'm not going to tell you what it is, so don't ask."] = "不，\"长耳朵\"不是我的真名。我也不会告诉你我的真名，别问了。",
-		["No, don't feel bad. I get that a lot. <Taela looks both amused and annoyed.> I'm a HIGH elf, not a blood elf. Don't worry, I'm not going to suck all of the magic out of you."] = "不，别生气，我知道的。$B$B<泰兰看起来又喜又怒>$B$B我是高等精灵，不是血精灵。别担心，我不会把你的魔法吸光的。",
+		["No, don't feel bad. I get that a lot. <Taela looks both amused and annoyed.> I'm a HIGH elf, not a blood elf. Don't worry, I'm not going to suck all of the magic out of you."] = "不，别过意不去。我经常被认错。$B$B<泰兰看起来又觉得好笑又有些恼怒。>$B$B我是高等精灵，不是血精灵。别担心，我不会把你的魔法吸光的。",
 		["No, you aren't hearing things. I actually do have the voice of a young orc woman. But you listen here, $g boy:girl;, time travel does strange things to a body. By the way, it's 250 years."] = "不，你根本没有在听。我其实真的有年轻女兽人的声音。但你要知道，$g男孩:女孩;，时光之旅会对你的身体造成奇怪的影响。$B$B对了，是250年。",
 		["No, you aren't hearing things. I actually do have the voice of a young orc woman. But you listen here, boy, time travel does strange things to a body. By the way, it's 250 years."] = "不，你根本没有在听。我其实真的有年轻女兽人的声音。但你要知道，$g男孩:女孩;，时光之旅会对你的身体造成奇怪的影响。$B$B对了，是250年。",
 		["No, you aren't hearing things. I actually do have the voice of a young orc woman. But you listen here, girl, time travel does strange things to a body. By the way, it's 250 years."] = "不，你根本没有在听。我其实真的有年轻女兽人的声音。但你要知道，$g男孩:女孩;，时光之旅会对你的身体造成奇怪的影响。$B$B对了，是250年。",
