@@ -1,8 +1,8 @@
 -- STCN DICTIONARY VERSION
 -- 窗口词典版本独立于插件版本；内容变化时递增，同内容生成保留版本。
 McodeSTCN_DictionaryInfo = {
-    version = "2026.12.07.9",
-    contentHash = "6ab27ccaf098a547c31d5f4f4f50f6e0f78913c1745b99fe46252bd9468fef19",
+    version = "2026.12.07.10",
+    contentHash = "d3cb8de333859e1594751375319705382efff8e9e66d835cc7dceeb9b0f1c585",
 }
 -- END STCN DICTIONARY VERSION
 --[[--------------------------------------------------------------------------
@@ -19,7 +19,7 @@ McodeSTCN_DictionaryInfo = {
 --]]--------------------------------------------------------------------------
 
 McodeSTCN_Data = {
-	-- 来源条数：anchor 537、extra 560、gossip 2、ms_gossip 1250、ms_npc_text 3887、ms_tc 3、quest_pkg 7、quest_trans 178、reviewed_greet 726、variants 2
+	-- 来源条数：anchor 537、extra 569、gossip 2、ms_gossip 1250、ms_npc_text 3878、ms_tc 3、quest_pkg 7、quest_trans 178、reviewed_greet 726、variants 2
 	GREET = {
 		["\"...\" The body of the tauren druid lies still and unmoving. It would seem as though he has finally passed from this world to his promised great beyond."] = "「……」$B$B牛头人德鲁伊的屍体静静地躺着，看起来他好像终於离开了这个世界。",
 		["\"Born from light\" would be a close translation for Sha'tar. It is the name we gave to the naaru who reclaimed Shattrath City from the agents of Illidan."] = "「生於圣光」会是萨塔最贴切的写照。那是我们给予那些从伊利丹密探手中夺回撒塔斯城的那鲁的名称。",
@@ -2823,7 +2823,7 @@ McodeSTCN_Data = {
 		["Oh, thank you! The pit of blackness inside of me has been lifted! I can see again... and I see the face of my savior!"] = "谢谢你!我内心的黑暗深渊已被解放，我又可以看见了...我看见救命恩人的脸庞!",
 		["Oh, the ever-present obsession with material wealth. Well, fortune smiles on you, as you can find the auction house in the Tradesman's Terrace."] = "哦，大家总是对物质财富念念不忘。好吧，你运气不错，贸易区就有拍卖行。",
 		["Oh, the tram, the tram... everyone wants to ride the tram. What happened to the good ol' days of flying on the back of a gryphon, gripping the saddle for dear life as you flew up high in the sky above? Bah! You go take the tram then... it's over in Tinker Town with the rest of the gnomish contraptions."] = "哦，地铁，地铁……人人都想坐地铁。以前骑在狮鹫背上，紧紧抓住鞍座，在高空飞翔的好日子都去哪儿了？呸！你坐地铁去吧……它就在工匠镇，和其他侏儒玩意儿待在一起。",
-		["Oh, what a sacred place is here overthrown!"] = "喔，这里真是个神圣的地方！",
+		["Oh, what a sacred place is here overthrown!"] = "哦，这里曾是一处多么神圣的地方，如今却被毁了！",
 		["Oh, ye like me eyepatch now do ya? Well, just make sure that ya don't have ta be wearing one yerself now $g boyo : girly;."] = "喔，你喜欢我的眼罩对吧?好吧，只是确认一下你不需要自己戴一个$g少年:少女;。",
 		["Oh, ye like me eyepatch now do ya? Well, just make sure that ya don't have ta be wearing one yerself now boyo."] = "喔，你喜欢我的眼罩对吧?好吧，只是确认一下你不需要自己戴一个$g少年:少女;。",
 		["Oh, ye like me eyepatch now do ya? Well, just make sure that ya don't have ta be wearing one yerself now girly."] = "喔，你喜欢我的眼罩对吧?好吧，只是确认一下你不需要自己戴一个$g少年:少女;。",
@@ -2850,13 +2850,13 @@ McodeSTCN_Data = {
 		["On duty. GO. AWAY."] = "正在值勤。走。开。",
 		["On the east side of Razor Hill, behind the barracks is where you will find Dhugru Gorelust."] = "你能在剃刀岭东面的兵营後找到杜格鲁·血怒。",
 		["On the northern dock, you can board a ship that will carry you to Rut'theran Village and Darnassus. From the southern dock, you can find passage across the Great Sea to Stormwind Harbor. The dock to the west, at the end of the pier, leads to Azuremyst Isle, near the Exodar. Safe journeys to you!"] = "你可以在北部码头搭船前往鲁瑟兰村和达纳苏斯。你可以在南部码头发现穿越无尽之海通往暴风港。西边的码头，直走到底，则航向蓝谜岛，艾克索达的附近。祝你一路平安!",
-		["On the outer ring of the Magic Quarter you'll find a large, stepped building. That's where the mages hide."] = "法师?他们都在魔法区，中间的那栋建筑。希望你够聪明能辨认得出来。",
+		["On the outer ring of the Magic Quarter you'll find a large, stepped building. That's where the mages hide."] = "在魔法区的外环有一座大型的阶梯式建筑，法师们就藏在那里。",
 		["Once I welcomed darkness, for it was the sister of night. Now it is dark all the time, even during the day, and the forests cry out for sustenance. Unless we act soon, this spreading blight will cover the world."] = "从前我欢迎过黑暗，因为它是夜晚的姐妹。现在总是漆黑一片，甚至在白天也是这样，而森林迫切需要给养。除非我们快些行动，否则这扩散的荒疫会遍布整个世界。",
 		["Once a great city of the night elves, the Highborne once ruled there, practicing great and powerful arcane magics. They are cursed now, haunting the lands, and their ruined city has been victimized by the Spitelash naga. I understand that the naga search the ruins for powerful Highborne artifacts."] = "夜精灵贵族曾经统治这座城市，他们在此练习威力强大的秘法。现在他们受到诅咒，冤魂在这片土地上游荡，恶鞭军官纳迦侵占了精灵的城市。纳迦一定在废墟中搜寻那些精灵贵族的神器。",
 		["Once more, thank you for your assistance with the cursed Lost Ones. Without your help I would never have been able to continue my research."] = "再一次感谢你协助被诅咒的失落者。没有你的帮助，我无法继续进行我的研究。",
 		["Once our warchief heard that the Dark Portal had been reopened, he immediately gathered his advisors to plan this daring expedition. Though a few of his councilors have their doubts, Thrall holds out the hope that we might discover new insights into the history of our people. He believes that somewhere amidst the wreckage of this world, the true tale of the orcish people lies hidden. I must admit that in my darkest moments... I fear that that tale should remain untold."] = "一旦我们的大酋长知道黑暗之门被重新开启，他就会立即召集他的顾问来计画这个大胆的远征。虽然有些顾问有所怀疑，但索尔坚信我们可能会对族人的历史有新的洞悉。他相信这世界的残骸中某处，就藏着兽人真正的故事。$B$B我必须承认在我最坏的打算中...我担心那个故事最好不要被人知道。",
 		["Once you start loosening the reins on the ram, you'll see his speed change. He starts off walking. Ease up on the reins a bit more and he'll start to trot. Give him more slack on the reins while he's trotting and he'll go into a canter. Give him even more slack while he's in a canter and you will send him into a gallop."] = "一旦你开始放松山羊的缰绳，你会看到牠的速度改变了。牠一开始是用走的。稍稍放松缰绳牠就会开始快步前进。当牠快步前进时多放松几下就会变成慢跑。当牠慢跑时再放松几下就会让牠疾驰起来了。",
-		["Once, I had a home in the lush woods of Quel'Thalas. Once, I had a family, a husband... children. Once, I was alive and one with the world. The Lich King took all of that away from me in the blink of an eye. Though I have not the power to strike at him directly, I will pay him back threefold!"] = "曾经，我在奎尔萨拉斯的翠绿森林里有个家。曾经，我有家人，丈夫...孩子。曾经，我存活於这个世界上。巫妖王在一眨眼把这一切都毁了。$B$B虽然我没有力量能直接攻击他，但我会要三倍的奉还给他!",
+		["Once, I had a home in the lush woods of Quel'Thalas. Once, I had a family, a husband... children. Once, I was alive and one with the world. The Lich King took all of that away from me in the blink of an eye. Though I have not the power to strike at him directly, I will pay him back threefold!"] = "曾经，我在奎尔萨拉斯的翠绿森林里有个家。曾经，我有家人，有丈夫……还有孩子。曾经，我活着，与这个世界融为一体。巫妖王眨眼间夺走了这一切。$B$B虽然我没有力量直接攻击他，但我会让他三倍偿还！",
 		["Once, it is true, I was human. What might otherwise be a shortcoming works to our advantage, $N, for I know human weaknesses intimately."] = "这是真的，我曾经是人类。缺点是可能转换为我们的优势的，$N，因为我对人类的劣势了若指掌。",
 		["One can learn to fish near the enchanted fountain in the Eventide, a square in southern Dalaran."] = "一般人可以在达拉然南边日暮区的魔法喷泉钓鱼。",
 		["One day, Rejek be mighty warrior."] = "有一天，瑞杰克会成为强大的战士。",
@@ -2865,7 +2865,7 @@ McodeSTCN_Data = {
 		["One of the humans has the key to this infernal contraption. Eston I think they said his name was."] = "有个人类手中有能打开这个装置的钥匙。我想他的名字叫埃斯顿。",
 		["Only a few spots to get any fishing done around here. Paxton knows them all and probably a few he won't tell ya about. Why don't ye go over to Iceflow Lake and see what he will tell ya."] = "这附近钓鱼的地方没几个，帕克斯顿全都知道，说不定还有几个他不肯告诉你。去涌冰湖找他，看看他愿意告诉你什么。",
 		["Only a fool would dare disturb me in my lair."] = "只有傻子才敢侵犯我的巢穴。",
-		["Only a fool would mock the appearance of my battle-garb. This raiment of well-worn steel is from an ancient place of learning!"] = "只有傻子才会仿造我的战斗装束外观。$B$B这套破旧的钢铁外衣是出自於远古知识之地!",
+		["Only a fool would mock the appearance of my battle-garb. This raiment of well-worn steel is from an ancient place of learning!"] = "只有傻瓜才会嘲笑我这身战斗装束。$B$B这身饱经磨损的钢铁外衣来自一处古老的求学之地！",
 		["Only a mage can learn portal magic, $c."] = "只有法师才能学习传送门的法术，$c。",
 		["Only champions of Orgrimmar may purchase what I have to offer."] = "只有奥格玛勇士才能购买我卖的东西。",
 		["Only champions of Stormwind may purchase what I have to offer."] = "只有暴风城勇士才有资格购买我卖的东西。",
@@ -2875,7 +2875,7 @@ McodeSTCN_Data = {
 		["Only the most seasoned hunters of Illidan's minions gain access to my wares. You will be considered worthy when your status with the Sha'tar, Cenarion Expedition and the Scryers is exalted."] = "只有最擅长对付伊利丹爪牙的老练猎人才能看到我的商品。$B$B等你在萨塔，塞纳里奥远征队和占卜者的地位到达崇拜，你就会被认为有这样的资格。",
 		["Only the most valiant and honorable amongst the tribe can earn the honor of being laid to rest at Red Rocks."] = "只有族里最勇敢正直的人能有此殊荣，葬在赤色石安息。",
 		["Only the renowned Doctor Gregory Victor can improve your skill now. He can be found in Arathi Highlands at Hammerfall."] = "现在，只有有名的葛列格里·维克多医生能提高你的技能啦。你可以在阿拉希高地的落锤镇找到他。",
-		["Only those who have proven themselves to not be hostile toward the Timbermaw may pass through the Hold without fear of being attacked. Have you made an effort to earn our trust, outsider?"] = "只有那些证明自己没有对木喉部族心怀敌意的人才能在部落被攻击时不感到害怕。你想努力赢得我们的信任吗，外来者?",
+		["Only those who have proven themselves to not be hostile toward the Timbermaw may pass through the Hold without fear of being attacked. Have you made an effort to earn our trust, outsider?"] = "只有证明自己对木喉部族没有敌意的人，才能通过要塞而不必担心遭到攻击。外来者，你是否已经努力赢得我们的信任？",
 		["Only time will tell..."] = "唯有时间知道……",
 		["Onu'zun here to challenge the vrykul and work himself up in the ranks. Then when Onu'zun fight in Valhalas and win, Onu'zun gonna be workin' for the Lich King!"] = "奥努祖要挑战维酷人，让自己的排名往上升。$B$B之後当奥努祖在英灵殿上赢的时候，奥努祖就可以侍奉巫妖王了!",
 		["Oooh, an Inn is it? Well, ye just can't beat the Thunderbrew Distillery. Rest if ye must, but be sure to have an ale or two while ye're there."] = "哦，找旅店是吧？雷酒酿酒厂再好不过了。想休息就去吧，不过到了那儿，一定得喝上一两杯麦酒。",
@@ -2888,7 +2888,7 @@ McodeSTCN_Data = {
 		["Our Skyguard Aether-tech and her escort is studying the Bash'ir crystal forge. She needs help! Go to Bash'ir Landing, find the aether-tech and keep her safe!"] = "我们的御天者苍穹技师以及她的护卫正在研究贝许尔水晶熔炉。她需要帮忙!前往贝许尔平台，找到这位御天者苍穹技师并保护她的安全!",
 		["Our ancestors teach us that while the individual must be strong, there is safety in numbers. Do you wish to defend the honor of Thunder Bluff by organizing a guild?"] = "我们的祖先教诲说，集体的力量胜过个人的力量。你想要加入公会为了雷霆崖的荣誉而战吗?",
 		["Our blessed great sea turtle, Green Island, travels from here to Moa'ki Harbor in Dragonblight."] = "我们受祝福的巨海龟，绿岛，往返於此地与龙骨荒野的默亚基港。",
-		["Our caravans go out 'bout twice a day, but I'll be damned if the Scourge haven't gone out of their way to stop Didier and his mules from getting shipments to the front lines. Craziest thing I've ever seen. If only we had the heroic adventurin' types to help protect the shipments..."] = "我们的商队大约一天出队2次，万一天谴军团又去阻止迪笛儿，还有要送往前线的那些骡，那到时我就会被指责。这还是我前所未见最疯狂的事情。但愿我们有英勇的冒险精神能保护这运送过程...",
+		["Our caravans go out 'bout twice a day, but I'll be damned if the Scourge haven't gone out of their way to stop Didier and his mules from getting shipments to the front lines. Craziest thing I've ever seen. If only we had the heroic adventurin' types to help protect the shipments..."] = "我们的商队每天大约出发两次，但天谴军团偏偏千方百计阻止迪笛儿和他的骡子把货物送到前线。这是我见过最疯狂的事。要是有英勇的冒险者帮忙保护这些货物就好了……",
 		["Our drinks should quench even the mightiest of thirsts."] = "我们的饮料就算连最强烈的口渴都能解渴。",
 		["Our efforts have paid off. We've captured the Sun's Reach Sanctum, $N. Go there and see if there's anyone you can assist."] = "我们的努力获得了回报。我们占领了日境圣所，$N。去那边看看你能帮得上什么忙。",
 		["Our enchanters are located in the Crystal Hall opposite the jewel crafters. Light be with you."] = "我们的附魔师位於水晶大厅的珠宝工艺师的对面，愿圣光与你同在。",
@@ -2905,7 +2905,7 @@ McodeSTCN_Data = {
 		["Our gunnery instructor, he Ansekhwa, da tauren weapon master on da lower central rise of Thunder Bluff."] = "我们的射击指导，安塞瓦，位於雷霆崖低层中部高地的牛头人武器大师。",
 		["Our humble inn is located in the north of Azure Watch; Chellan will take good care of you."] = "我们简陋的旅馆馆位於蓝色守望北边;查伦将好好的照顾你。",
 		["Our leader, Doom'rel, has ears for the challenge."] = "去找我们的领袖杜姆雷尔发出挑战吧。",
-		["Our master Malfurion remains lost in the Dreaming, $c. His is the light of a beacon that shows the way for us, and we must do everything in our power to preserve that light."] = "我们的主人玛法里恩已从梦境中归来，$c。他是我们的指路明灯，我们必须竭尽全力保护他。",
+		["Our master Malfurion remains lost in the Dreaming, $c. His is the light of a beacon that shows the way for us, and we must do everything in our power to preserve that light."] = "我们的主人玛法里恩仍然迷失在梦境中，$c。他如同一座为我们指路的灯塔，我们必须竭尽全力守护那道光。",
 		["Our need for assistance in Arathi Basin is greater than one might imagine, $N. So too is the honor and reputation one might acquire there in this time of need, however. I implore you to seek out the Arathi Basin battlemaster in this city."] = "$N，阿拉希盆地急需增援。在这危急时刻，正是获得荣誉、提升声望的大好机会。我恳求你去城中寻找阿拉希盆地的战场军官。",
 		["Our new allies, the Stillpine furbolgs, have expressed interest in taking what hides we find. They live to the north; I would seek knowledge from them."] = "我们的新盟友静松熊怪，已经谈及对我们找到的皮革感兴趣。他们住在北方;你可以从他们身上学习知识。",
 		["Our newest attraction, and at no cost to you I might add, these miniature tanks, or Tonks as we've cleverly named them, can be controlled from any of the Tonk Control Consoles spread throughout the faire. All that you have to do is activate an available control console. Each tonk will come equipped with a stock set of devices, and a random special power to unleash upon your enemy! Hold epic battles with your friends, cruise around, or just cause wild mayhem... the choice is yours!"] = "我们最新的产品，我不会多收你的钱，就是这些小型坦克，可以受马戏团里的任何坦克控制台所控制。$B$B你所要做的就是启动一个可用的控制台。每辆坦克会装备一批仪器，还有可以随意对你的敌人释放的特殊能量。$B$B和你的朋友一起打场史诗战，四处逛逛，或是去试试它的威力...随你想怎么作都可以!",
@@ -2917,8 +2917,8 @@ McodeSTCN_Data = {
 		["Our resident jewelcrafter, Aleinia, can be found within Delaniel's establishment in Falconwing Square. She might be looking for an apprentice."] = "我们的居民珠宝设计师，阿蕾妮雅，可在猎鹰之翼广场的德拉尼欧旅店里找到。她可能正在寻找一个学徒。",
 		["Our steady progress in our fight against the Qiraji can be attributed to the diverse help we received from nearly every corner of Kalimdor. You need more than just soldiers to fight a war, $N. Many of the war's unsung heroes are the traders and craftsmen that keep our forces supplied with the resources they need."] = "我们能从容稳固的对其拉发起战斗攻势，都要归功於整个卡林多的全力相助。$B$B你打仗需要的不只是士兵而已，$N。商人和工匠也是战争里的无名英雄，他们能补给战争所需要的所有物资。",
 		["Our town's under the blasted ocean, our keep's full of Dark Iron traitors, and I'm laid up with such a wound I can't do a single thing about any of it. So welcome to Menethil Harbor!"] = "我们的城镇被该死的海洋淹没，我们的要塞充斥着黑铁叛徒，而我却在这带着这个伤口，什么事情都做不了。$B$B欢迎来到米奈希尔港!",
-		["Our way is sacred. We will choose death before we abandon Thorim and join the likes of the Lich King."] = "我们的道路是神圣的。在我们抛弃索林姆之前，我们将会选择死亡，加入巫妖王的一方。",
-		["Our work in the Living Grove must not be endangered. Our very lives hinge upon its continued health and growth."] = "我们在生命之林里的工作濒临断绝。我们的生命决定於它延续的健康和成长。",
+		["Our way is sacred. We will choose death before we abandon Thorim and join the likes of the Lich King."] = "我们的道路是神圣的。我们宁愿选择死亡，也不会抛弃索林姆，加入巫妖王之流。",
+		["Our work in the Living Grove must not be endangered. Our very lives hinge upon its continued health and growth."] = "我们不能让自己在生命之林的工作受到威胁。它持续保持健康、不断成长，我们的生命才有依靠。",
 		["Ours is a path for those with an iron will and unfaltering resolve. You seem to possess none of these traits, $c."] = "我们的道路是给那些有钢铁意志和坚定决心的人走的。你看起来并不拥有这些特质，$c。",
 		["Ours is the path of purity and righteousness in the Light."] = "我们的道路是圣光中纯洁与正义之路。",
 		["Outland just oozes with magical energy, it's in the very air. Can you feel it, $N? I can't think of a place better suited to our race. Soon the sin'dorei shall have a new land to call our own!"] = "外域散发着魔法能量，就在那空气中。你能感觉到吗，$N?我想不到比这更适合我们种族的地方了。很快辛多雷就有自己的新土地了!",
