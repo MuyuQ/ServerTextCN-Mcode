@@ -128,9 +128,28 @@ function H.Analyze(item, origin)
     return hints
 end
 
+-- Saved records can have a current version number but an interrupted or malformed hint payload.
+function H.Valid(h)
+    if type(h) ~= "table" or type(h.variables) ~= "table" or type(h.explicitMarkers) ~= "table"
+        or not statusNames[h.status] then return false end
+    for _, e in ipairs(h.explicitMarkers) do
+        if type(e) ~= "table" or type(e.marker) ~= "string" or type(e.kind) ~= "string" then return false end
+    end
+    for _, v in ipairs(h.variables) do
+        if type(v) ~= "table" or type(v.name) ~= "string" or type(v.value) ~= "string"
+            or type(v.role) ~= "string" or type(v.basis) ~= "string" or type(v.certainty) ~= "string"
+            or (v.translated ~= nil and type(v.translated) ~= "string") then return false end
+    end
+    for _, field in ipairs({ "reason", "knownTemplate", "candidateTemplate", "relatedTemplate",
+        "relatedReason", "referenceTranslation", "candidateTranslation" }) do
+        if h[field] ~= nil and type(h[field]) ~= "string" then return false end
+    end
+    return not (h.relatedTemplate and not h.relatedReason or h.referenceTranslation and not h.candidateTranslation)
+end
+
 function H.Get(item)
     -- Old records are analyzed from their saved text on demand, without altering their timestamp or count.
-    if type(item.variableHints) == "table" and item.variableHints.analysisVersion == H.version
+    if H.Valid(item.variableHints) and item.variableHints.analysisVersion == H.version
         and item.variableHints.analyzedText == text(item.rawText or item.t)
         and not item.history and not item.legacy then
         return item.variableHints, item.variableHints.analysisOrigin ~= "capture"

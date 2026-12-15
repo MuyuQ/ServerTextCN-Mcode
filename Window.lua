@@ -62,97 +62,62 @@ local NPC_INDEX_MENU = McodeSTCN_NPC_MENU or {} -- 中文名 → MENU 键
 --    还原成 $n/$N 再试，词典键保持人人通用。
 --------------------------------------------------------------------------
 
--- 无模式的纯文本替换（玩家名只含字母数字，但这里不依赖任何模式语义）
-local function plain_replace(s, old, new)
-	if old == "" then return s end
-	local out, i, n, ol = {}, 1, #s, #old
-	while i <= n do
-		if s:sub(i, i + ol - 1) == old then
-			out[#out + 1] = new
-			i = i + ol
-		else
-			out[#out + 1] = s:sub(i, i)
-			i = i + 1
-		end
-	end
-	return table.concat(out)
-end
-
--- 词边界安全的替换：old 的前后一位都不能是字母（防 damage 里的 mage 被误换）。
--- 占位符还原与译文展开共用。
+-- Keep ASCII word boundaries (mage must not match damage). Only a class token
+-- can carry the literal plural s found in dictionary keys such as "$cs".
 local function replace_word(s, old, new)
-	if old == "" then return s end
-	local out, i, n, ol = {}, 1, #s, #old
-	while i <= n do
-		local before = s:sub(i - 1, i - 1)
-		local after = s:sub(i + ol, i + ol)
-		local edge_ok = (before == "" or before:find("[A-Za-z]") == nil)
-			and (after == "" or after:find("[A-Za-z]") == nil)
-		if edge_ok and s:sub(i, i + ol - 1) == old then
-			out[#out + 1] = new
-			i = i + ol
-		else
-			out[#out + 1] = s:sub(i, i)
-			i = i + 1
-		end
-	end
-	return table.concat(out)
+    local first, last = s:find(old, 1, true)
+    if not first then return nil end
+    local out, start, singles = {}, 1, nil
+    local isClass = new == "$c" or new == "$C"
+    while first do
+        local after = s:sub(last + 1, last + 1)
+        local plural = isClass and after == "s" and not s:sub(last + 2, last + 2):find("[A-Za-z]")
+        if not s:sub(first - 1, first - 1):find("[A-Za-z]") and (plural or not after:find("[A-Za-z]")) then
+            if isClass then
+                singles = singles or {}
+                if #singles < 8 then singles[#singles + 1] = first end
+            end
+            out[#out + 1] = s:sub(start, first - 1)
+            out[#out + 1] = new
+            start = last + 1
+        end
+        first, last = s:find(old, last + 1, true)
+    end
+    if start == 1 then return nil end
+    out[#out + 1] = s:sub(start)
+    return table.concat(out), singles
 end
 
---------------------------------------------------------------------------
--- 玩家自身信息 + 占位符运行期展开（v1.9）
--- 数据库原文的中文译文也带 $n/$N/$c/$C/$r/$R/$g男:女/$B 占位符——客户端不展开
--- 任何占位符（gossip 路径实发连 $n 都是字面，npccache 字节实证），显示前必须
--- 自己展开。信息取不到时占位符原样保留（宁可显示 $n 也不显示空串）。
---------------------------------------------------------------------------
-
-local PLAYER_INFO = nil
-local function PlayerInfo()
-	if PLAYER_INFO then return PLAYER_INFO end
-	local p = { name = "", CLASS = "", class = "", RACE = "", race = "", sex = nil }
-	local ok, v
-	if type(UnitName) == "function" then
-		ok, v = pcall(UnitName, "player")
-		if ok and type(v) == "string" then p.name = v end
-	end
-	if type(UnitClass) == "function" then
-		ok, v = pcall(UnitClass, "player")
-		if ok and type(v) == "string" and v ~= "" then
-			p.CLASS = v
-			p.class = string.lower(v)
-		end
-	end
-	if type(UnitRace) == "function" then
-		ok, v = pcall(UnitRace, "player")
-		if ok and type(v) == "string" and v ~= "" then
-			p.RACE = v
-			p.race = string.lower(v)
-		end
-	end
-	if type(UnitSex) == "function" then
-		ok, v = pcall(UnitSex, "player")
-		if ok and type(v) == "number" then p.sex = v end   -- 2=男 3=女
-	end
-	PLAYER_INFO = p
-	return p
+-- Cache translated output only while the current character snapshot is unchanged.
+-- A partial player profile captured during login must not be permanent.
+local PLAYER_INFO
+local function PlayerInfo(snapshot)
+    local now = snapshot or C.Player()
+    local p = PLAYER_INFO
+    if not p or p.name ~= now.name or p.CLASS ~= now.class or p.RACE ~= now.race or p.sex ~= now.sex then
+        p = { name = now.name or "", CLASS = now.class or "", RACE = now.race or "", sex = now.sex }
+        p.class, p.race = string.lower(p.CLASS), string.lower(p.RACE)
+        PLAYER_INFO = p
+        W.cache, W.cacheCount, W.cacheBytes = {}, 0, 0
+    end
+    return p
 end
 
-local function ExpandCN(text)
-    if type(text) ~= "string" then return text end
-    local p = PlayerInfo()
+local function ExpandCN(text, p)
+    if not text:find("$", 1, true) then return text end
     return C.RenderNative(text, { name = p.name, class = p.CLASS, race = p.RACE, sex = p.sex })
 end
 
-local function DictLookup(dict, dict_lc, text)
+local function DictLookup(dict, dict_lc, text, player)
     if type(text) ~= "string" or text == "" then return nil end
     local function lookup(candidate)
         if dict[candidate] then return dict[candidate], candidate end
         local entry = dict_lc[string.lower(candidate)]
-        if entry then return entry.value, entry.key end
+        if entry then return dict[entry], entry end
     end
     local value, key = lookup(text)
     if value then return value, key end
-    local p = PlayerInfo()
+    local p = player or PlayerInfo()
     local variants, seen = { text }, { [text] = true }
     -- Each independent variable can be present alone or with the others.
     for _, group in ipairs({ { { p.name, "$N" }, { p.name, "$n" } },
@@ -162,11 +127,26 @@ local function DictLookup(dict, dict_lc, text)
         for i = 1, count do
             for _, pair in ipairs(group) do
                 if pair[1] ~= "" then
-                    local alt = replace_word(variants[i], pair[1], pair[2])
-                    if not seen[alt] then
+                    local alt, positions = replace_word(variants[i], pair[1], pair[2])
+                    if alt and not seen[alt] then
                         seen[alt] = true; variants[#variants + 1] = alt
                         value, key = lookup(alt)
                         if value then return value, key end
+                    end
+                    -- A profession can occur literally elsewhere in the same sentence.
+                    -- Only use a single occurrence if the entire reconstructed key
+                    -- exists, replays exactly, and is unambiguous.
+                    if positions and #positions > 1 then
+                        local picked, match
+                        for _, pos in ipairs(positions) do
+                            local one = variants[i]:sub(1, pos - 1) .. pair[2] .. variants[i]:sub(pos + #pair[1])
+                            value, key = lookup(one)
+                            if value and C.Normalize(ExpandCN(key, p)) == text then
+                                if picked and picked ~= value then return nil end
+                                picked, match = value, key
+                            end
+                        end
+                        if picked then return picked, match end
                     end
                 end
             end
@@ -186,21 +166,21 @@ local NUM_BUTTONS = NUMGOSSIPBUTTONS or 32
 
 local GREET_LC = {}
 W.dictionaries = { menu = MENU, greeting = GREET }
-W.keyByDict = { [MENU] = {}, [GREET] = {} }
+W.keyByDict = { [MENU] = MENU_LC, [GREET] = GREET_LC }
 W.caseConflicts = {}
+local function equivalent(value) return (value:gsub("%$[NnCcRr]", string.lower)) end
 local function buildLower(dict, index)
     local keys = {}
     for key in pairs(dict) do keys[#keys + 1] = key end
     table.sort(keys)
     for _, key in ipairs(keys) do
-        local lower, previous = string.lower(key), index[string.lower(key)]
-        local equivalent = function(value) return value:gsub("%$[NnCcRr]", string.lower) end
+        local lower = string.lower(key)
+        local previous = index[lower]
         if previous == nil then
-            index[lower] = { key = key, value = dict[key] }
-            W.keyByDict[dict][lower] = key
-        elseif previous and equivalent(previous.value) ~= equivalent(dict[key]) then
-            index[lower] = false; W.keyByDict[dict][lower] = nil
-            W.caseConflicts[#W.caseConflicts + 1] = { first = previous.key, second = key }
+            index[lower] = key
+        elseif previous and equivalent(dict[previous]) ~= equivalent(dict[key]) then
+            index[lower] = false
+            W.caseConflicts[#W.caseConflicts + 1] = { first = previous, second = key }
         end
     end
 end
@@ -208,7 +188,7 @@ buildLower(MENU, MENU_LC); buildLower(GREET, GREET_LC)
 
 function W.ClearCache()
     W.cache, W.cacheCount, W.cacheBytes, W.seen = {}, 0, 0, {}
-    W.profiles, W.profileCount = {}, 0
+    W.profiles, W.profileCount, W.seenCount = {}, 0, 0
     PLAYER_INFO = nil
 end
 
@@ -242,14 +222,12 @@ local function profile(kind, name)
     return result
 end
 
-function W.LookupBuiltin(raw, kind, ctx, exactOnly)
-    kind = C.Group(kind)
-    local normalized = C.Normalize(raw)
+local function lookupNormalized(normalized, kind, ctx, exactOnly, player)
     local dict, lower = W.dictionaries[kind], kind == "menu" and MENU_LC or GREET_LC
-    local cn, key = DictLookup(dict, lower, normalized)
+    local cn, key = DictLookup(dict, lower, normalized, player)
     if cn then return cn, "exact", key end
     if exactOnly then return nil end
-    local p = profile(kind, ctx.npc or npcName())
+    local p = profile(kind, (ctx and ctx.npc) or npcName())
     if not p then return nil end
     local sk = skeleton(normalized)
     key = p.exact[sk]
@@ -259,18 +237,24 @@ function W.LookupBuiltin(raw, kind, ctx, exactOnly)
 
 end
 
-function W.Translate(raw, kind, ctx, exactOnly)
-    if not C.Enabled("window") then return nil end
-    ctx = ctx or C.Context(kind)
+function W.LookupBuiltin(raw, kind, ctx, exactOnly)
+    return lookupNormalized(C.Normalize(raw), C.Group(kind), ctx, exactOnly)
+end
+
+function W.Translate(raw, kind, ctx, exactOnly, snapshot)
+    if not C.Enabled("window") or type(raw) ~= "string" or raw == "" then return nil end
+    if not ctx then ctx = C.Context(kind); snapshot = ctx.player end
     ctx.kind = kind
-    local key = C.Scope(ctx) .. "\031" .. C.Group(kind) .. "\031" .. C.Normalize(raw)
-        .. "\031" .. tostring(exactOnly)
+    local player = PlayerInfo(snapshot)
+    local group, normalized = C.Group(kind), C.Normalize(raw)
+    local key = C.Scope(ctx) .. "\031" .. (ctx.npc or npcName()) .. "\031" .. group .. "\031"
+        .. normalized .. "\031" .. tostring(exactOnly)
     local entry = W.cache[key]
     if not entry then
-        local cn, tag, matched = W.LookupBuiltin(raw, kind, ctx, exactOnly)
+        local cn, tag, matched = lookupNormalized(normalized, group, ctx, exactOnly, player)
         if cn then
             local id = "window:" .. C.Group(kind) .. ":" .. matched
-            entry = { output = ExpandCN(cn), tag = tag,
+            entry = { output = ExpandCN(cn, player), tag = tag,
                 meta = { id = id, builtinID = id, template = matched,
                     evidence = tag == "exact" and "dictionary" or "candidate" } }
         else entry = {} end
@@ -287,14 +271,23 @@ function W.Translate(raw, kind, ctx, exactOnly)
     if entry.output then return C.WrapColor(raw, entry.output), entry.tag, entry.meta end
 end
 
-function W.Observe(raw, kind, ctx, exactOnly)
-    ctx = ctx or C.Context(kind)
+function W.Observe(raw, kind, ctx, exactOnly, snapshot)
+    if not C.Enabled("window") or type(raw) ~= "string" or raw == "" then return nil end
+    if not ctx then ctx = C.Context(kind); snapshot = ctx.player end
     ctx.kind = kind
-    local cn, tag, meta = W.Translate(raw, kind, ctx, exactOnly)
+    local cn, tag, meta = W.Translate(raw, kind, ctx, exactOnly, snapshot)
     local seenKey = C.RecordKey("window", raw, ctx)
     local seen = W.seen[seenKey]
-    if not seen then seen = {}; W.seen[seenKey] = seen end
-    if not seen.recorded then seen.recorded = C.Record("window", raw, cn, tag, ctx, meta) ~= nil end
+    if not seen then
+        if (W.seenCount or 0) >= 1024 then W.seen, W.seenCount = {}, 0 end
+        W.seenCount = (W.seenCount or 0) + 1
+        seen = {}; W.seen[seenKey] = seen
+    end
+    -- A quest-title miss and a later NPC option can share the same raw text.
+    if not seen.recorded or (cn and not seen.hit) then
+        seen.recorded = C.Record("window", raw, cn, tag, ctx, meta) ~= nil
+        seen.hit = cn ~= nil
+    end
     -- Debug output is separate from collection, so enabling collection later
     -- can record a previously seen miss without repeating refresh/debug lines.
     if not seen.logged and McodeSTCN_DB and McodeSTCN_DB.debug then
@@ -317,7 +310,7 @@ local function controlRaw(control, getter, ctx)
     local raw = C.Read(getter)
     if type(raw) == "string" and raw ~= "" then return raw end
     if not control or type(control.GetText) ~= "function" then return nil end
-    raw = control:GetText()
+    raw = C.Read(control.GetText, control)
     local previous = W.controls[control]
     if previous and raw == previous.output and previous.scope == C.Scope(ctx or C.Context("窗口")) then return previous.raw end
     return raw
@@ -329,27 +322,34 @@ function W.ApplyGreeting(kind, control, getter)
     local raw = controlRaw(control, getter, ctx)
     if type(raw) ~= "string" or raw == "" then return end
     W.lastGreeting = raw
-    local cn = W.Observe(raw, kind, ctx)
+    local cn = W.Observe(raw, kind, ctx, nil, ctx.player)
     if cn and cn ~= raw then
         W.controls[control] = { raw = raw, output = cn, scope = C.Scope(ctx) }
         control:SetText(cn)
     end
 end
 
+local function readOptions()
+    return { GetGossipOptions() }
+end
+
 function W.ApplyButtons()
     if not C.Enabled("window") or not GossipFrame or not GossipFrame:IsShown() then return end
-    local options = type(GetGossipOptions) == "function" and { GetGossipOptions() } or {}
+    local options = type(GetGossipOptions) == "function" and C.Read(readOptions) or {}
     local ctx = C.Context("菜单")
     for i = 1, NUM_BUTTONS do
         local button = _G["GossipTitleButton" .. i]
         if button and button.IsShown and button:IsShown() and button.GetText and button.SetText then
             local raw
-            if button.type == "Gossip" and button.GetID then raw = options[button:GetID() * 2 - 1] end
+            if button.type == "Gossip" then
+                local id = C.Read(button.GetID, button)
+                if type(id) == "number" and id >= 1 and id % 1 == 0 then raw = options[id * 2 - 1] end
+            end
             if type(raw) ~= "string" then raw = controlRaw(button, nil, ctx) end
             if type(raw) == "string" and raw ~= "" then
                 -- Quest titles share these buttons. Only keep their existing exact dictionary path.
                 local exactOnly = button.type == "Available" or button.type == "Active"
-                local cn = W.Observe(raw, "菜单", ctx, exactOnly)
+                local cn = W.Observe(raw, "菜单", ctx, exactOnly, ctx.player)
                 if cn and cn ~= raw then
                     W.controls[button] = { raw = raw, output = cn, scope = C.Scope(ctx) }
                     button:SetText(cn)
@@ -368,9 +368,12 @@ function W.TryHooks()
             W.ApplyGreeting("训练师", ClassTrainerGreetingText, GetTrainerGreetingText)
         end)
     end
+    if not W.hooked.options and type(GossipFrameOptionsUpdate) == "function" then
+        W.hooked.options = true
+        hooksecurefunc("GossipFrameOptionsUpdate", W.ApplyButtons)
+    end
     if not W.hooked.gossip and type(GossipFrameUpdate) == "function" then
         W.hooked.gossip = true
-        if type(GossipFrameOptionsUpdate) == "function" then hooksecurefunc("GossipFrameOptionsUpdate", W.ApplyButtons) end
         hooksecurefunc("GossipFrameUpdate", function()
             W.ApplyButtons(); W.ApplyGreeting("NPC对话", GossipGreetingText, GetGossipText)
         end)
@@ -389,6 +392,6 @@ function W.TryHooks()
 end
 
 function W.Close()
-    W.seen, W.controls = {}, {}
+    W.seen, W.controls, W.seenCount = {}, {}, 0
 end
 

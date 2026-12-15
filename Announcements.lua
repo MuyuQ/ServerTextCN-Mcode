@@ -24,6 +24,7 @@ end
 function A.Translate(raw, event, speaker)
     if not C.Enabled("announcements") or type(raw) ~= "string" or raw == "" then return nil end
     local source = A.events[event]
+    if not source then return nil end
     local cn, tag, meta = C.AnnouncementRules.Translate(raw, source)
     if cn and source == "boss" and type(speaker) == "string" then
         local prefix = _G["CHAT_" .. event:sub(10) .. "_GET"] or ""
@@ -62,9 +63,12 @@ function A.WrapFrame(frame)
     if type(previous) ~= "function" then return end
     local wrapper = function(self, event, ...)
         local source = A.events[event]
-        if not source or A.inEvent > 0 or not C.Enabled("announcements") then return previous(self, event, ...) end
+        if A.inEvent > 0 or not C.Enabled("announcements") then return previous(self, event, ...) end
+        -- Unknown display events (including UI errors) must not fall through to the
+        -- source-less battleground fallback in AddMessage.
+
         local args = pack(...)
-        local translated = A.Translate(args[1], event, args[2])
+        local translated = source and A.Translate(args[1], event, args[2])
         if translated then args[1] = translated end
         A.inEvent = A.inEvent + 1
         local results = pack(pcall(previous, self, event, unpack(args, 1, args.n)))
@@ -99,7 +103,7 @@ function A.TryDisplayHooks()
     if not A.raidHook and type(RaidNotice_AddMessage) == "function" then
         local previous = RaidNotice_AddMessage
         RaidNotice_AddMessage = function(frame, raw, ...)
-            if A.inEvent == 0 and C.Enabled("announcements") then
+            if A.inEvent == 0 and C.Enabled("announcements") and frame ~= RaidWarningFrame then
                 -- A direct display call has no trusted source. Only the old built-in rules run here.
                 local cn = C.AnnouncementRules.Translate(raw)
                 if cn then raw = cn end
@@ -142,6 +146,7 @@ function A.Install()
         collector:SetScript("OnEvent", function(_, event, raw, speaker)
             if not C.Enabled("announcements") or type(raw) ~= "string" then return end
             local cn, tag, meta = A.Translate(raw, event, speaker)
+            if not cn and not C.Collecting("announcements", A.events[event]) then return end
             local ctx = A.Context(event, speaker, raw, cn)
             -- Chat filters may run once per chat frame. Counting only here avoids duplicate encounters.
             C.Record("announcements", raw, cn, tag, ctx, meta)

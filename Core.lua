@@ -1,5 +1,5 @@
--- ServerTextCN_Mcode 3.7.3: built-in translation and read-only feedback records.
-McodeSTCN = { version = "3.7.3", schema = 4, ready = false, listeners = {} }
+-- ServerTextCN_Mcode: built-in translation and read-only feedback records.
+McodeSTCN = { version = "3.7.24", schema = 4, ready = false, listeners = {} }
 local C = McodeSTCN
 
 function C.Copy(value)
@@ -29,12 +29,21 @@ function C.DictionaryVersion(module)
     return type(version) == "string" and version ~= "" and version or "未标注"
 end
 
+-- One short-lived value covers repeated normalization during lookup, recording
+-- and removal of a matching miss. Do not retain long or unbounded input.
+local lastRaw, lastText, lastTrim
 function C.Normalize(text)
     if type(text) ~= "string" then return "" end
-    text = text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
-    text = text:gsub("%$[Bb]", " ")
-    while text:find("....", 1, true) do text = text:gsub("%.%.%.%.", "...") end
-    return text:gsub("%s+", " "):gsub("^%s+", ""):gsub("%s+$", "")
+    if text == lastRaw then return lastText, lastTrim end
+    local original = text
+    if text:find("|", 1, true) then text = text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "") end
+    if text:find("$", 1, true) then text = text:gsub("%$[Bb]", " ") end
+    if text:find("....", 1, true) then text = text:gsub("%.%.%.%.+", "...") end
+    text = text:gsub("%s+", " "):gsub("^%s+", "")
+    local trimmed
+    text, trimmed = text:gsub("%s+$", "")
+    if #original <= 4096 then lastRaw, lastText, lastTrim = original, text, trimmed end
+    return text, trimmed
 end
 
 function C.Now()
@@ -53,6 +62,10 @@ local function read(fn, ...)
 end
 C.Read = read
 
+-- Feedback and /stcn dump must identify the actual installed build.
+local version = read(GetAddOnMetadata, "ServerTextCN_Mcode", "Version")
+if type(version) == "string" and version:find("%S") then C.version = version end
+
 function C.Player()
     local name = read(UnitName, "player") or ""
     local class, classToken = read(UnitClass, "player")
@@ -64,11 +77,11 @@ end
 function C.Context(kind, event, speaker)
     local unit = "npc"
     local name = read(UnitName, unit)
-    if not name then unit = "questnpc"; name = read(UnitName, unit) end
+    if not name or name == "" then unit = "questnpc"; name = read(UnitName, unit) end
     local guid = read(UnitGUID, unit)
     local entry
     -- 3.3.5 creature / vehicle GUID, never decode a player GUID as an NPC entry.
-    if type(guid) == "string" and (guid:sub(1, 6) == "0xF130" or guid:sub(1, 6) == "0xF150") then
+    if type(guid) == "string" and #guid == 18 and guid:match("^0[xX][fF]1[35]0%x+$") then
         entry = tonumber(guid:sub(7, 12), 16)
     end
     local zone, sub = read(GetZoneText) or "", read(GetSubZoneText) or ""
@@ -202,17 +215,34 @@ function C.Record(module, raw, cn, tag, ctx, meta)
     return item
 end
 
+local stringFields = { "k", "n", "source", "speaker", "event", "z", "c", "cn", "h",
+    "template", "displayText", "displayTranslation", "d", "npcGUID" }
 local function migrateList(list, module, hits)
     local result, order = {}, {}
-    for _, item in ipairs(list) do
-        if type(item) == "table" and type(item.t or item.rawText) == "string" then
-            if not item.rawText then item.rawText = item.t; item.legacy = true end
-            item.t = C.Normalize(item.t or item.rawText)
+    -- A gap in a saved array must not discard every later valid record.
+    local indices = {}
+    for index in pairs(list) do
+        if type(index) == "number" and index >= 1 and index % 1 == 0 then
+            indices[#indices + 1] = index
+        end
+    end
+    table.sort(indices)
+    for _, index in ipairs(indices) do
+        local item = list[index]
+        if type(item) == "table" and (type(item.rawText) == "string" or type(item.t) == "string") then
+            if type(item.rawText) ~= "string" then item.rawText = item.t; item.legacy = true end
+            for _, field in ipairs(stringFields) do
+                if type(item[field]) ~= "string" then item[field] = nil end
+            end
+            if type(item.player) ~= "table" then item.player = nil
+            elseif type(item.player.name) ~= "string" then item.player.name = nil end
+            if type(item.npcID) ~= "number" and type(item.npcID) ~= "string" then item.npcID = nil end
+            item.t = C.Normalize(item.rawText)
             item.count = tonumber(item.count) or 1
             item.last = tonumber(item.last) or 0
             item.first = tonumber(item.first) or item.last
             item.n = item.n or ""
-            item.key = item.key or identity(module, item.rawText, { kind = item.k,
+            item.key = identity(module, item.rawText, { kind = item.k,
                 npc = item.n, npcID = item.npcID, source = item.source })
             if hits or C.IsEnglish(item.rawText) then
                 result[#result + 1] = item; order[item] = #result
@@ -225,12 +255,18 @@ local function migrateList(list, module, hits)
         if firstDate ~= secondDate then return firstDate < secondDate end
         return order[a] < order[b]
     end)
-    while #result > (hits and 200 or 300) do table.remove(result, 1) end
+    local excess = #result - (hits and 200 or 300)
+    if excess > 0 then
+        local kept = {}
+        for i = excess + 1, #result do kept[#kept + 1] = result[i] end
+        return kept
+    end
     return result
 end
 
 function C.Initialize()
     C.ready = false
+    lastRaw, lastText, lastTrim = nil, nil, nil
     if type(McodeSTCN_DB) ~= "table" then McodeSTCN_DB = {} end
     local db = McodeSTCN_DB
     local storedVersion = tonumber(db.schemaVersion)
@@ -282,7 +318,7 @@ function C.Initialize()
         for _, hit in ipairs({ false, true }) do
             for _, item in ipairs(C.List(module, hit)) do
                 local hints = item.variableHints
-                if type(hints) ~= "table" or hints.analysisVersion ~= C.VariableHints.version
+                if not C.VariableHints.Valid(hints) or hints.analysisVersion ~= C.VariableHints.version
                     or hints.analyzedText ~= (item.rawText or item.t or "") or item.history or item.legacy then
                     item.variableHints = C.VariableHints.Analyze(item)
                 end

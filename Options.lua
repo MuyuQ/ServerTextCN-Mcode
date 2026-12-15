@@ -372,6 +372,10 @@ end
 
 function O.Show(module)
     if not O.registered then O.Register() end
+    if not O.registered or not C.ready then
+        C.Print(C.storageError or "设置界面尚未就绪，请稍后重试。")
+        return false
+    end
     if C.announcementConflict and not module then
         if type(InterfaceOptionsFrame_OpenToCategory) == "function" then
             InterfaceOptionsFrame_OpenToCategory(O.root)
@@ -389,16 +393,22 @@ function O.Show(module)
 end
 
 function O.ShowMiss(module, key)
+    if not C.ready then return false end
     -- Resolve the live miss; it may have been translated or cleared since the notice.
     local list, item, index = C.List(module, false)
     for i, candidate in ipairs(list) do
         if candidate.key == key then item, index = candidate, i; break end
     end
     if not item then C.Print("这条未汉化记录已汉化或清除，请在设置页查看现有记录。"); return false end
+    if not O.registered then O.Register() end
+    if not O.pages[module] then C.Print("设置界面尚未就绪，请稍后重试。"); return false end
     local state = McodeSTCN_DB.ui[module]
     state.tab, state.query, state.offset = "misses", "", 0
     O.Show(module)
     local page = O.pages[module]
+    -- Opening an already visible category does not fire OnShow.
+    page.searchDelay = nil
+    page.search:SetText("")
     state.offset = math.floor((#list - index) / page.rowCount) * page.rowCount
     O.Select(page, item)
     return true
