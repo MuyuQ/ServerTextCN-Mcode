@@ -4,7 +4,7 @@ local C = McodeSTCN
 -- 2026-10-01: add three observed system notices; retain the original 24 BG rules.
 -- 2026-10-05: add AV victory/reinforcement, WSG wording variants, account-ban
 -- notices (system) and Nexus Chaotic Rift emotes (boss); uses the new {理由} marker.
-local A = { list = {}, dictionaryVersion = "2026.10.13.1", matchCache = {},
+local A = { list = {}, dictionaryVersion = "2026.12.15.1", matchCache = {},
     matchOrder = {}, matchBytes = 0, cacheHits = 0, cacheMisses = 0 }
 C.AnnouncementRules = A
 local CACHE_LIMIT = 128
@@ -15,15 +15,15 @@ local nodes = {
     ["Mage Tower"] = "法师塔", ["Draenei Ruins"] = "德莱尼废墟", ["Fel Reaver Ruins"] = "魔能机甲废墟",
     ["Blood Elf Tower"] = "血精灵塔", ["Farm"] = "农场", ["Lumber Mill"] = "伐木场",
     ["Blacksmith"] = "铁匠铺", ["Gold Mine"] = "金矿", ["Stables"] = "兽栏",
-    ["Keep"] = "要塞", ["Docks"] = "码头", ["Hangar"] = "机库", ["Quarry"] = "采石场",
-    ["Oil Refinery"] = "炼油厂", ["Workshop"] = "车间", ["Fortress"] = "要塞",
-    ["Siege Workshop"] = "攻城车间", ["Sunken Ring"] = "沉没之环", ["Broken Temple"] = "破碎神殿",
-    ["Eastspark Workshop"] = "东火花车间", ["Westspark Workshop"] = "西火花车间",
-    ["Dun Baldar"] = "登巴尔达", ["Stormpike Graveyard"] = "雷矛墓地", ["Icewing Bunker"] = "冰翼碉堡",
+    ["Keep"] = "要塞", ["Docks"] = "码头", ["Hangar"] = "飞艇基地", ["Quarry"] = "采石场",
+    ["Oil Refinery"] = "油料精炼厂", ["Workshop"] = "车间", ["Fortress"] = "要塞",
+    ["Siege Workshop"] = "攻城车间", ["Sunken Ring"] = "沉降之环", ["Broken Temple"] = "破碎神殿",
+    ["Eastspark Workshop"] = "东部火花车间", ["Westspark Workshop"] = "西部火花车间",
+    ["Dun Baldar"] = "丹巴达尔", ["Stormpike Graveyard"] = "雷矛墓地", ["Icewing Bunker"] = "冰翼碉堡",
     ["Stonehearth Bunker"] = "石炉碉堡", ["Frostwolf Keep"] = "霜狼要塞", ["Frostwolf Graveyard"] = "霜狼墓地",
-    ["Mine"] = "金矿", ["Refinery"] = "炼油厂",
+    ["Mine"] = "金矿", ["Refinery"] = "精炼厂",
     ["Iceblood Graveyard"] = "冰血墓地", ["Tower Point"] = "哨塔高地", ["Snowfall Graveyard"] = "雪落墓地",
-    ["Frostwolf Relief Hut"] = "霜狼急救所", ["Stormpike Aid Station"] = "雷矛急救站",
+    ["Frostwolf Relief Hut"] = "霜狼救济所", ["Stormpike Aid Station"] = "雷矛救援站",
 }
 local battlefields = { ["Eye of the Storm"] = "风暴之眼", ["Warsong Gulch"] = "战歌峡谷",
     ["Arathi Basin"] = "阿拉希盆地", ["Alterac Valley"] = "奥特兰克山谷",
@@ -112,7 +112,7 @@ add("player-takes-faction-flag", "玩家夺取敌方旗帜", "^(.+) has (%a+) th
         if (verb == "taken" or verb == "captured") and validFaction(f) then return { ["玩家名"] = n, ["阵营"] = f } end
     end)
 add("faction-takes-flag", "阵营夺回战旗", "^The (%a+) (%a+) (%a+) the flag[!%.]$",
-    "The {阵营} has taken the flag!", "{阵营}夺回了战旗！", "The Horde has taken the flag!",
+    "The {阵营} has taken the flag!", "{阵营}夺取了战旗！", "The Horde has taken the flag!",
     function(f, v1, v2)
         if validFaction(f) and (v1 == "has" or v1 == "have") and (v2 == "taken" or v2 == "captured") then return { ["阵营"] = f } end
     end)
@@ -160,7 +160,7 @@ add("node-destroyed", "阵营摧毁建筑", "^The (%a+) has destroyed the (.+)!$
 add("system-character-trade", "系统公告：角色交易",
     "^Players can trade their characters on our website using the Character Trade system%.$",
     "Players can trade their characters on our website using the Character Trade system.",
-    "玩家可以通过我们网站上的角色交易系统交易角色。",
+    "玩家可以在我们的网站上使用角色交易系统。",
     "Players can trade their characters on our website using the Character Trade system.",
     function() return {} end, "system")
 add("system-icecrown-welcome", "系统公告：Icecrown 欢迎语",
@@ -287,7 +287,7 @@ add("system-blackrock-welcome", "系统公告：Blackrock 欢迎语",
 add("system-blackrock-3v3-hour", "系统公告：Blackrock 每周 3v3 活动",
     "^Every Sunday at 19:00 Realm time, Blackrock hosts 3vs3 hour%. During this weekly event players will only be able to queue for 3vs3 for an hour%.$",
     "Every Sunday at 19:00 Realm time, Blackrock hosts 3vs3 hour. During this weekly event players will only be able to queue for 3vs3 for an hour.",
-    "Blackrock 每周日服务器时间 19:00 举办一小时的 3v3 活动。活动期间，玩家在这一小时内只能排队参加 3v3 比赛。",
+    "Blackrock 每周日服务器时间 19:00 举办一小时的 3v3 活动。活动期间，玩家只能排队参加 3v3 比赛。",
     "Every Sunday at 19:00 Realm time, Blackrock hosts 3vs3 hour. During this weekly event players will only be able to queue for 3vs3 for an hour.",
     function() return {} end, "system")
 add("system-azerothcore-welcome", "系统公告：AzerothCore 欢迎语",
