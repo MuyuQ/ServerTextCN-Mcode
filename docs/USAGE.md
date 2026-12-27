@@ -12,14 +12,14 @@
 
 | 项目 | 在哪里核对 | 这份说明对应的值 |
 |---|---|---|
-| 插件 | [ServerTextCN_Mcode.toc](../ServerTextCN_Mcode.toc) | 3.7.24 |
-| 窗口词典 | `ServerTextCN_Mcode_Data.lua` 中的 `McodeSTCN_DictionaryInfo.version` | 2026.12.07.19 |
-| 公告词典 | `AnnouncementRules.lua` 中的 `dictionaryVersion` | 2026.10.13.1 |
+| 插件 | [ServerTextCN_Mcode.toc](../ServerTextCN_Mcode.toc) | 3.7.25 |
+| 窗口词典 | `ServerTextCN_Mcode_Data.lua` 中的 `McodeSTCN_DictionaryInfo.version` | 2026.12.15.2 |
+| 公告词典 | `AnnouncementRules.lua` 中的 `dictionaryVersion` | 2026.12.15.1 |
 | 存档结构 | `Core.lua` 中的 `schema` | 4 |
 
-这次修正了 12 条 NPC 问候和菜单记录。文件与匹配检查不能代替游戏内复验。安装外置插件不会同时更新地图或汉化主包。
+3.7.25 登记了 2026-12-15 的词典更新和对话匹配、记录缓存、设置界面修复，见[更新记录](../CHANGELOG.md)。文件与匹配检查不能代替游戏内复验。安装外置插件不会同时更新地图或汉化主包。
 
-**为什么设置里可能显示另一个版本？** 这次发布的 `ServerTextCN_Mcode.toc` 标注 `3.7.24`，但 `Core.lua` 的自报版本仍为 `3.7.3`。设置页、`/stcn dump` 和“复制反馈”会使用后一个数字。看到它不一定是装错了。反馈时请同时注明实际插件目录里 TOC 的 `## Version`、窗口词典和公告词典版本；不要为了让数字一致而手改文件。
+**为什么设置里可能显示另一个版本？** `Core.lua` 加载时读取 TOC 的 `## Version` 作为自报版本。20261209 发布的 3.7.24 中，TOC 标注 `3.7.24`，而 `Core.lua` 的版本常量是 `3.7.3`。看到不同的数字不一定是装错了。反馈时请同时注明实际插件目录里 TOC 的 `## Version`、窗口词典和公告词典版本；不要为了让数字一致而手改文件。
 
 ## 安装与使用
 
